@@ -15,7 +15,7 @@ export interface PatternEvent {
   pad: number; // 0..159
   velocity: number; // 0..127
   length: number; // ticks
-  note: number; // semitone offset from chromatic play, 0 when not played chromatically
+  note: number; // semitone offset from chromatic play (-12..+12), 0 when not played chromatically
   raw: number[];
 }
 
@@ -49,8 +49,10 @@ export function readPattern(file: string, number: number): Pattern {
     const r = [...buf.subarray(o, o + 8)];
     if (r[1] === END_OF_DATA) break;
     if (r[1] !== PAD_NONE) {
-      // Byte 3: chromatic note, 12 = unshifted. Values with bit 7 set are not understood yet; treat as unshifted.
-      const note = r[3] === 0 || r[3] & 0x80 ? 0 : r[3] - 12;
+      // Byte 3: chromatic note in the low 7 bits, 13 = unshifted (1..25 = -12..+12); 0 = no note stored. Bit 7 is a
+      // flag of unknown meaning (most hits store 0x8D) that doesn't change the pitch. Measured against a bounce from the
+      // unit (PHOEBES_SONG chain 3): D5's unflagged 12 plays a semitone down, B4's flagged 0x8A / 0x8F play -3 / +2.
+      const note = (r[3] & 0x7f) === 0 ? 0 : (r[3] & 0x7f) - 13;
       events.push({
         tick,
         pad: r[1] - PAD_BASE + 80 * (r[2] & 1),

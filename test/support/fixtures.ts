@@ -136,10 +136,10 @@ export function makePattern(notes: NoteSpec[], bars = 1, meter = "4/4", opts: { 
     tick = to;
   };
   for (const n of sorted) {
-    if (n.note !== undefined && (n.note < -11 || n.note > 12)) throw new Error(`note ${n.note} can't be stored (-11..12)`);
+    if (n.note !== undefined && (n.note < -12 || n.note > 12)) throw new Error(`note ${n.note} can't be stored (-12..12)`);
     advance(n.tick);
     const len = n.length ?? 240;
-    records.push([0, 0x2f + (n.pad % 80), 0x40 | (n.pad >= 80 ? 1 : 0), n.note ? n.note + 12 : 0, n.velocity ?? 127, 0x40, len & 0xff, len >> 8]);
+    records.push([0, 0x2f + (n.pad % 80), 0x40 | (n.pad >= 80 ? 1 : 0), n.note ? n.note + 13 : 0, n.velocity ?? 127, 0x40, len & 0xff, len >> 8]);
   }
   const [beats, unit] = meter.split("/").map(Number);
   const barTicks = (480 * 4 * beats) / unit;

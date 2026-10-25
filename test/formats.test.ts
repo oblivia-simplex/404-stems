@@ -138,16 +138,25 @@ test("pattern: long gaps are bridged by filler records", () => {
   assert.equal(p.ticks, 4 * 1920);
 });
 
-test("pattern: chromatic notes (stored as semitones + 12; 0 = not chromatic)", () => {
-  const p = readPattern(write("P", makePattern([{ tick: 0, pad: 1, note: 7 }, { tick: 10, pad: 1, note: -11 }, { tick: 20, pad: 1, note: 12 }])), 1);
-  assert.deepEqual(p.events.map((e) => e.note), [7, -11, 12]);
-  assert.deepEqual(p.events.map((e) => e.raw[3]), [19, 1, 24]);
+test("pattern: chromatic notes (stored as semitones + 13; 0 = not chromatic)", () => {
+  const p = readPattern(write("P", makePattern([{ tick: 0, pad: 1, note: 7 }, { tick: 10, pad: 1, note: -12 }, { tick: 20, pad: 1, note: 12 }])), 1);
+  assert.deepEqual(p.events.map((e) => e.note), [7, -12, 12]);
+  assert.deepEqual(p.events.map((e) => e.raw[3]), [20, 1, 25]);
 });
 
-test("pattern: note bytes with bit 7 set are treated as unshifted", () => {
+test("pattern: an unflagged 12 is a semitone down (measured on the unit)", () => {
   const buf = makePattern([{ tick: 0, pad: 1 }]);
-  buf[3] = 0x8c;
-  assert.equal(readPattern(write("P", buf), 1).events[0].note, 0);
+  buf[3] = 12;
+  assert.equal(readPattern(write("P", buf), 1).events[0].note, -1);
+});
+
+test("pattern: bit 7 of the note byte is a flag; the low 7 bits are still the note", () => {
+  const notes = [0x8d, 0x8a, 0x8f, 0x81, 0x99].map((b) => {
+    const buf = makePattern([{ tick: 0, pad: 1 }]);
+    buf[3] = b;
+    return readPattern(write("P", buf), 1).events[0].note;
+  });
+  assert.deepEqual(notes, [0, -3, 2, -12, 12]);
 });
 
 test("pattern: time signatures set the bar length", () => {

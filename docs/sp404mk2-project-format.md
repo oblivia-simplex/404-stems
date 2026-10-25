@@ -42,7 +42,7 @@ There is no encryption. Swap bytes from offset 0x200 to get WAV data.
 | 0 | ticks to the next record (480 PPQN) |
 | 1 | pad code. `0x80` = no event (time filler), `0x8C` = end of data |
 | 2 | bit0: upper half of banks (+80 pads); bit6: unknown (seen 0x40) |
-| 3 | unknown. Small values (6..23) and 0x8D–0x90 seen; possibly a pitch-mode note |
+| 3 | chromatic note: low 7 bits 1..25 = −12..+12 semitones (13 = unshifted), 0 = no note stored. Bit 7 is a flag of unknown meaning that doesn't change the pitch (0x8D, unshifted, is by far the most common value). Measured against a bounce from the unit (PHOEBES_SONG chain 3): D5's unflagged 12 plays a semitone down, B4's flagged 0x8A / 0x8F play −3 / +2. Earlier versions read 12 as unshifted and ignored flagged notes |
 | 4 | velocity 1–127, linear gain velocity/127 (measured on the unit: 19 hits from 2 to 127, each within 0.1 dB apart from slight clipping at 127) |
 | 5 | always 0x40 so far |
 | 6–7 | note length in ticks, **little-endian** |
