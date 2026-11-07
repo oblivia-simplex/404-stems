@@ -132,14 +132,36 @@ test("previews are scaled down instead of clipping", async () => {
   assert.ok(peak < 32767 && peak > 30000, `peak ${peak}`);
 });
 
-test("export writes float WAV stems (and the mix) into project/label folders", async () => {
+test("export writes 48 kHz / 16-bit WAV stems (and the mix) into project/label folders", async () => {
   const s = await start();
   const r = (await call(s, "/api/export", { ...req, outDir, label: "A1: verse/1", includeMix: true })).body;
   assert.equal(r.dest, path.join(outDir, "DEMO", "A1_ verse_1"));
   assert.deepEqual(r.written.map((f: string) => path.basename(f)).sort(), ["_mix.wav", "kick.wav", "ungrouped.wav"]);
   const kick = fs.readFileSync(path.join(r.dest, "kick.wav"));
-  assert.equal(kick.readUInt16LE(20), 3);
-  assert.equal(kick.readUInt32LE(40), 4.5 * 48000 * 8);
+  assert.equal(kick.readUInt16LE(20), 1, "PCM");
+  assert.equal(kick.readUInt32LE(24), 48000);
+  assert.equal(kick.readUInt16LE(34), 16);
+  assert.equal(kick.readUInt32LE(40), 4.5 * 48000 * 4);
+});
+
+test("export can write 24-bit or 32-bit float instead", async () => {
+  const s = await start();
+  for (const [bitDepth, format, bytes] of [[24, 1, 6], [32, 3, 8]]) {
+    const r = (await call(s, "/api/export", { ...req, outDir, label: `bits ${bitDepth}`, includeMix: true, bitDepth })).body;
+    for (const name of ["kick.wav", "_mix.wav"]) {
+      const wav = fs.readFileSync(path.join(r.dest, name));
+      assert.equal(wav.readUInt16LE(20), format, `${bitDepth}-bit ${name} format`);
+      assert.equal(wav.readUInt16LE(34), bitDepth);
+      assert.equal(wav.readUInt32LE(40), 4.5 * 48000 * bytes);
+    }
+  }
+});
+
+test("export rejects a bit depth it can't write", async () => {
+  const s = await start();
+  const r = await call(s, "/api/export", { ...req, outDir, label: "bits 8", bitDepth: 8 });
+  assert.equal(r.status, 500);
+  assert.match(r.body.error, /bit depth 8/);
 });
 
 test("refactor plan and execution, next to the source project", async () => {

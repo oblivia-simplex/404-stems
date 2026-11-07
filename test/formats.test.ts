@@ -6,7 +6,7 @@ import { readPadConf, padLabel, bankTempo, PAD_COUNT } from "../src/sp404/padcon
 import { readSmp, readSmpHeader, byteOffsetToFrame, SMP_HEADER_SIZE } from "../src/sp404/smp.js";
 import { readPattern, readChain, patternLabel, PPQN } from "../src/sp404/pattern.js";
 import { findProjects, loadProject, sampleFile } from "../src/sp404/project.js";
-import { encodeWavFloat, encodeWav16 } from "../src/sp404/wav.js";
+import { encodeWav, encodeWav16, encodeWavFloat } from "../src/sp404/wav.js";
 import { tempDir, makePadConf, makeSmp, makePattern, makeChain, writeProject, dc, W, PADCONF_SIZE, smpName } from "./support/fixtures.js";
 
 const write = (name: string, data: Buffer | string) => {
@@ -233,31 +233,54 @@ test("findProjects on a missing folder finds nothing", () => {
 
 // ---- WAV ----
 
-test("float WAV: header and exact samples", () => {
-  const l = Float32Array.from([0.5, -2, 0.125]);
-  const r = Float32Array.from([1, 0, -0.25]);
-  const wav = encodeWavFloat(l, r, 48000);
-  assert.equal(wav.toString("latin1", 0, 4), "RIFF");
-  assert.equal(wav.readUInt32LE(4), wav.length - 8);
-  assert.equal(wav.readUInt16LE(20), 3, "IEEE float");
-  assert.equal(wav.readUInt16LE(22), 2);
-  assert.equal(wav.readUInt32LE(24), 48000);
-  assert.equal(wav.readUInt32LE(28), 48000 * 8);
-  assert.equal(wav.readUInt16LE(34), 32);
-  assert.equal(wav.readUInt32LE(40), 3 * 8);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => wav.readFloatLE(44 + i * 4)), [0.5, 1, -2, 0, 0.125, -0.25], "over-range values are kept, not clipped");
-});
-
 test("16-bit WAV: header, quantisation and clipping", () => {
   const wav = encodeWav16(Float32Array.from([1, -1, 2]), Float32Array.from([0, 0.5, -2]), 44100);
   assert.equal(wav.readUInt16LE(20), 1, "PCM");
   assert.equal(wav.readUInt16LE(34), 16);
   assert.equal(wav.readUInt32LE(28), 44100 * 4);
   assert.equal(wav.length, 44 + 3 * 4);
-  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => wav.readInt16LE(44 + i * 2)), [32767, 0, -32767, 16384, 32767, -32768]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => wav.readInt16LE(44 + i * 2)), [32767, 0, -32768, 16384, 32767, -32768]);
+});
+
+test("16-bit WAV: a sample read from an SMP is written back bit for bit", () => {
+  const ints = [-32768, -12345, -1, 0, 1, 12345, 32767];
+  const back = [...ints].reverse();
+  const s = readSmp(write("S.SMP", makeSmp(ints.map((v) => v / 32768), back.map((v) => v / 32768))));
+  const wav = encodeWav16(s.left, s.right, s.rate);
+  assert.deepEqual(ints.map((_, i) => wav.readInt16LE(44 + i * 4)), ints);
+  assert.deepEqual(ints.map((_, i) => wav.readInt16LE(46 + i * 4)), back);
+});
+
+test("24-bit WAV: header, quantisation and clipping", () => {
+  const wav = encodeWav(Float32Array.from([1, -1, 0.5]), Float32Array.from([0, 2, -0.25]), 48000, 24);
+  assert.equal(wav.readUInt16LE(20), 1, "PCM");
+  assert.equal(wav.readUInt16LE(34), 24);
+  assert.equal(wav.readUInt16LE(32), 6, "block align");
+  assert.equal(wav.readUInt32LE(28), 48000 * 6);
+  assert.equal(wav.readUInt32LE(40), 3 * 6);
+  assert.equal(wav.length, 44 + 3 * 6);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => wav.readIntLE(44 + i * 3, 3)), [8388607, 0, -8388608, 8388607, 4194304, -2097152]);
+});
+
+test("24-bit WAV: 16-bit samples are written exactly, shifted up 8 bits", () => {
+  const ints = [-32768, -1, 0, 1, 32767];
+  const f = Float32Array.from(ints, (v) => v / 32768);
+  const wav = encodeWav(f, f, 48000, 24);
+  assert.deepEqual(ints.map((_, i) => wav.readIntLE(44 + i * 6, 3)), ints.map((v) => v * 256));
+});
+
+test("float WAV: header and exact samples", () => {
+  const wav = encodeWav(Float32Array.from([0.5, -2, 0.125]), Float32Array.from([1, 0, -0.25]), 48000, 32);
+  assert.equal(wav.readUInt16LE(20), 3, "IEEE float");
+  assert.equal(wav.readUInt16LE(34), 32);
+  assert.equal(wav.readUInt32LE(28), 48000 * 8);
+  assert.equal(wav.readUInt32LE(40), 3 * 8);
+  assert.deepEqual([0, 1, 2, 3, 4, 5].map((i) => wav.readFloatLE(44 + i * 4)), [0.5, 1, -2, 0, 0.125, -0.25], "over-range values are kept, not clipped");
 });
 
 test("empty WAVs are valid", () => {
+  assert.equal(encodeWav16(new Float32Array(0), new Float32Array(0), 48000).length, 44);
+  assert.equal(encodeWav(new Float32Array(0), new Float32Array(0), 48000, 24).length, 44);
   assert.equal(encodeWavFloat(new Float32Array(0), new Float32Array(0), 48000).length, 44);
 });
 

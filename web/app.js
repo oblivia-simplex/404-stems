@@ -373,6 +373,10 @@ $("continuation").onchange = () => {
 $("preview-mix").dataset.key = "mix";
 $("preview-mix").onclick = () => playUrl(`/api/render.wav?req=${encodeURIComponent(JSON.stringify(renderRequest()))}`, "mix");
 
+$("bit-depth").onchange = () => {
+  try { localStorage.setItem("sp404-stems:bit-depth", $("bit-depth").value); } catch {}
+};
+
 $("export").onclick = async () => {
   const btn = $("export");
   const status = $("status");
@@ -382,7 +386,7 @@ $("export").onclick = async () => {
   try {
     const sel = state.selection;
     const label = sel.kind === "pattern" ? sel.label : `${sel.label} (${sel.detail})`;
-    const data = await api("/api/export", { ...renderRequest(), outDir: $("out-dir").value, label, includeMix: $("include-mix").checked });
+    const data = await api("/api/export", { ...renderRequest(), outDir: $("out-dir").value, label, includeMix: $("include-mix").checked, bitDepth: Number($("bit-depth").value) });
     status.replaceChildren(
       `Exported ${data.written.length} files to ${data.dest}`,
       el("br"),
@@ -640,5 +644,9 @@ $("choose-out").onclick = async () => {
     if (cfg.canChooseFolder) root = localStorage.getItem("sp404-stems:root") || root;
   } catch {}
   $("out-dir").value = out;
+  try {
+    const bits = localStorage.getItem("sp404-stems:bit-depth");
+    if (bits && [...$("bit-depth").options].some((o) => o.value === bits)) $("bit-depth").value = bits;
+  } catch {}
   await scan(root).catch(() => scan(cfg.root));
 })();

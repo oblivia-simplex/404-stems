@@ -95,6 +95,13 @@
         <ul id="stem-previews" class="stem-previews"></ul>
         <div class="out"><label for="out-dir">Save to</label> <input id="out-dir" spellcheck="false"> <button type="button" id="choose-out" class="quiet" hidden>Choose…</button></div>
         <label class="check"><input id="include-mix" type="checkbox" checked> Also save the full mix</label>
+        <label class="depth">Bit depth
+          <select id="bit-depth">
+            <option value="16">16-bit (as on the SP-404MKII)</option>
+            <option value="24">24-bit</option>
+            <option value="32">32-bit float (no clipping; stems sum exactly to the mix)</option>
+          </select>
+        </label>
         <button id="export" class="primary">Export stems</button>
         <p id="status" class="status" role="status"></p>
 

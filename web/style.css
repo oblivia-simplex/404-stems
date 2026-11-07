@@ -167,8 +167,8 @@ input, select {
 .render-box[hidden] { display: none; }
 .render-box { border-top: 1px solid var(--rubber); padding-top: 0.9rem; display: grid; gap: 0.6rem; }
 .fields { display: grid; grid-template-columns: 1fr; gap: 0.5rem; }
-.fields label, .out { display: grid; gap: 0.2rem; color: var(--label); }
-.fields input, .fields select, .out input { width: 100%; color: var(--readout); }
+.fields label, .out, .depth { display: grid; gap: 0.2rem; color: var(--label); }
+.fields input, .fields select, .out input, .depth select { width: 100%; color: var(--readout); }
 .out { grid-template-columns: 1fr auto; align-items: center; }
 .out label { grid-column: 1 / -1; }
 .check { color: var(--label); display: flex; gap: 0.4rem; align-items: center; }

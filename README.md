@@ -19,7 +19,7 @@ Requires Node.js 18+. Developed and tested on macOS.
 
 - **Group pads into stems.** Click or drag across pads to put them in the selected stem; right-click a pad (or its ▶) to hear it.
 - **Preview.** Pick a pattern or chain to hear the full mix or any single stem. A transport bar shows the beat, bar and position in the pattern or chain, and pads light up as they play.
-- **Export stems.** Writes one 32-bit float WAV per stem (plus the full mix if ticked) to `~/Music/SP404 Stems/<project>/<pattern>/`. The stems always sum exactly to the mix.
+- **Export stems.** Writes one WAV per stem (plus the full mix if ticked) to `~/Music/SP404 Stems/<project>/<pattern>/`, at 48 kHz. Bit depth is 16-bit by default, as on the SP-404MKII (anything past full scale clips, as on the unit); 24-bit and 32-bit float are options, and with float the stems sum exactly to the mix.
 - **Copy from SP-404…** copies a project straight out of the unit's internal storage over USB, so you don't need to export it to an SD card first. Copies go to `~/Music/SP-404MKII Projects/P<slot>_<NAME>/`, laid out exactly like an SD-card export. A copy is the project as it is on the unit right now, so it can differ from an older SD export of the same project. Nothing on the unit is changed. Close Roland's SP-404MKII app first: only one program can use the connection at a time.
 - **Make a new project from this chain** (or pattern) copies only the pads it plays into a new project folder next to the original, one bank per stem, and rewrites the patterns to match. The original project isn't touched. A stem with more than 16 pads spills into the next bank, with a warning suggesting you split it.
 

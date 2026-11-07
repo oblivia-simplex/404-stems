@@ -9,7 +9,7 @@ import { AddressInfo } from "net";
 import { findProjects, loadProject, Project } from "./sp404/project.js";
 import { bankTempo } from "./sp404/padconf.js";
 import { renderStems, renderPad, RenderOptions, StereoBuffer, StemRender, OUTPUT_RATE, TailMode, ContinuationMode } from "./sp404/render.js";
-import { encodeWav16, encodeWavFloat } from "./sp404/wav.js";
+import { encodeWav, encodeWav16, BitDepth, BIT_DEPTHS, DEVICE_BIT_DEPTH } from "./sp404/wav.js";
 import { planRefactor, executeRefactor } from "./sp404/refactor.js";
 import { DeviceLink, DeviceOpener } from "./sp404/remote/session.js";
 
@@ -165,7 +165,9 @@ export function startServer(opts: ServerOptions): Promise<RunningServer> {
           });
         }
         case "/api/export": {
-          const r = await readJson<RenderRequest & { outDir: string; label: string; includeMix: boolean }>(req);
+          const r = await readJson<RenderRequest & { outDir: string; label: string; includeMix: boolean; bitDepth?: number }>(req);
+          const bits = (r.bitDepth ?? DEVICE_BIT_DEPTH) as BitDepth;
+          if (!BIT_DEPTHS.includes(bits)) throw new Error(`unsupported bit depth ${r.bitDepth}`);
           const project = getProject(r.dir);
           const result = render(r);
           const dest = path.join(path.resolve(r.outDir || outDir), safeName(project.conf.projectName || path.basename(r.dir)), safeName(r.label));
@@ -173,12 +175,12 @@ export function startServer(opts: ServerOptions): Promise<RunningServer> {
           const written: string[] = [];
           for (const [name, buf] of result.stems) {
             const f = path.join(dest, `${safeName(name)}.wav`);
-            fs.writeFileSync(f, encodeWavFloat(buf.left, buf.right, OUTPUT_RATE));
+            fs.writeFileSync(f, encodeWav(buf.left, buf.right, OUTPUT_RATE, bits));
             written.push(f);
           }
           if (r.includeMix) {
             const f = path.join(dest, "_mix.wav");
-            fs.writeFileSync(f, encodeWavFloat(result.mix.left, result.mix.right, OUTPUT_RATE));
+            fs.writeFileSync(f, encodeWav(result.mix.left, result.mix.right, OUTPUT_RATE, bits));
             written.push(f);
           }
           return json(res, { dest, written });
