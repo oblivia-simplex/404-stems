@@ -1,0 +1,94 @@
+// FUN_680d5b18 @ 0x680d5b18 (376 bytes)
+
+undefined4 * FUN_680d5b18(undefined4 *param_1)
+
+{
+  *param_1 = 0x8021e1f8;
+  func_0x68084980(param_1 + 1);
+                    /* "CMsgBroadcaster::mList" */
+  *param_1 = 0x80220fcc;
+  param_1[1] = s_CMsgBroadcaster__mList_680d5c90;
+  param_1[0x1aa] = 0x1000101;
+  param_1[0x1ac] = 0x1000101;
+  param_1[0x1ae] = 0x1000101;
+  param_1[0x1b0] = 0x1000101;
+  param_1[0x1b2] = 0x1010001;
+  param_1[0x1b4] = 0x1010001;
+  param_1[0x1a9] = 0x10001;
+  param_1[0x1ad] = 0x10001;
+  param_1[0x1b3] = 0x10001;
+  param_1[0x1b6] = 0x10001;
+  param_1[0x1b7] = 0x1000001;
+  param_1[0x1ba] = 0x10001;
+  param_1[0x1bb] = 0x1000001;
+  param_1[0x1ab] = 0x1000100;
+  param_1[0x1af] = 0x10100;
+  param_1[0x1b1] = 0x1000100;
+  param_1[0x1b5] = 0x1000100;
+  param_1[0x1b8] = 0x100;
+  param_1[0x1b9] = 0x101;
+  *(undefined2 *)(param_1 + 0x1bc) = 0x100;
+  thunk_EXT_FUN_0000f89e(param_1 + 0x4b,0x284);
+  param_1[399] = 2;
+  param_1[5] = 0;
+  *(undefined2 *)(param_1 + 6) = 1;
+  *(undefined1 *)(param_1 + 8) = 0;
+  param_1[0x196] = 0xffffffff;
+  param_1[0x197] = 0xffffffff;
+  *(undefined1 *)(param_1 + 0x198) = 1;
+  param_1[9] = 0;
+  param_1[10] = 0;
+  param_1[0xb] = 0;
+  param_1[0xc] = 0;
+  param_1[7] = 0xffffffff;
+  param_1[0x27] = 0;
+  param_1[0x11] = 0;
+  param_1[0x12] = 0;
+  param_1[0x13] = 0;
+  param_1[0x14] = 0;
+  param_1[0x15] = 0xffffffff;
+  param_1[0x16] = 0xffffffff;
+  param_1[0x1c] = 0;
+  param_1[0x1d] = 0;
+  param_1[0x1e] = 0;
+  param_1[0x1f] = 0;
+  param_1[0x20] = 0;
+  param_1[0x21] = 0;
+  param_1[0x22] = 0;
+  param_1[0x23] = 0;
+  param_1[0x18] = 0;
+  param_1[0x19] = 0;
+  param_1[0x25] = 0x7f;
+  param_1[0x26] = 1;
+  thunk_EXT_FUN_0000f84a(param_1 + 0x2c,0x40,0xff);
+  param_1[0x24] = 9000;
+  param_1[0x192] = 0x3f;
+  param_1[0x4a] = 0;
+  param_1[0x3c] = 0;
+  param_1[0x3d] = 0;
+  param_1[0x3e] = 0;
+  param_1[0x3f] = 0;
+  param_1[0xd] = 0;
+  param_1[0xe] = 0x7f;
+  param_1[0xf] = 0;
+  param_1[0x10] = 0xffffffff;
+  param_1[0x28] = 0;
+  param_1[0x29] = 0;
+  param_1[0x2a] = 0;
+  param_1[0x2b] = 1;
+  param_1[0x44] = 0;
+  param_1[0x45] = 0xffffffff;
+  param_1[0x46] = 0;
+  param_1[0x47] = 0;
+  param_1[0x48] = 0;
+  param_1[0x49] = 0;
+  param_1[0x18d] = 1;
+  param_1[0x18e] = 0;
+  param_1[400] = 0;
+  param_1[0x193] = 0;
+  param_1[0x194] = 0;
+  param_1[0x195] = 0;
+  thunk_EXT_FUN_0000f84a(param_1 + 0x199,0x40,0xff);
+  return param_1;
+}
+

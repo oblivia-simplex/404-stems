@@ -1,0 +1,62 @@
+// FUN_6809e540 @ 0x6809e540 (450 bytes)
+
+void FUN_6809e540(void)
+
+{
+  int iVar1;
+  int iVar2;
+  int iVar3;
+  
+  FUN_68096698();
+  FUN_68096640();
+  thunk_EXT_FUN_0000408c(200);
+  iVar3 = 0;
+  iVar2 = -0x7d1c3af8;
+  do {
+    FUN_6809ef00(iVar3);
+    iVar1 = FUN_6809e458(iVar3);
+    if (iVar1 != 0) {
+      FUN_6809e530();
+    }
+    FUN_6809e420(0x82e111c8,iVar3);
+    FUN_67fe0640(0x82e2cd08,iVar3);
+    thunk_EXT_FUN_0000f84a(iVar2,0x40,0xff);
+    thunk_EXT_FUN_0000f89e(iVar2 + 0x40,0x40);
+    iVar3 = iVar3 + 1;
+    iVar2 = iVar2 + 0x80;
+  } while (iVar3 != 0xa0);
+  FUN_680536a0(&DAT_202ae1a0,0);
+  FUN_680536a0(&DAT_202ae1f8,1);
+  FUN_680536a0(&DAT_202ae250,2);
+  FUN_680536a0(&DAT_202ae2a8,3);
+  FUN_680536a0(&DAT_202ae300,4);
+  FUN_680536a0(&DAT_202ae358,5);
+  FUN_680536a0(&DAT_202ae3b0,6);
+  FUN_680536a0(&DAT_202ae408,7);
+  FUN_680536a0(&DAT_202ae460,8);
+  FUN_680536a0(&DAT_202ae4b8,9);
+  FUN_680536a0(&DAT_202ae510,10);
+  FUN_680536a0(&DAT_202ae568,0xb);
+  FUN_680536a0(&DAT_202ae5c0,0xc);
+  FUN_680536a0(&DAT_202ae618,0xd);
+  FUN_680536a0(&DAT_202ae670,0xe);
+  FUN_680536a0(&DAT_202ae6c8,0xf);
+  FUN_680536a0(&DAT_202ae720,0x10);
+  FUN_680536a0(&DAT_202ae778,0x11);
+  FUN_680536a0(&DAT_202ae7d0,0x12);
+  FUN_680536a0(&DAT_202ae828,0x13);
+  FUN_680536a0(&DAT_202ae880,0x14);
+  FUN_680536a0(&DAT_202ae8d8,0x15);
+  FUN_680536a0(&DAT_202ae930,0x16);
+  FUN_680536a0(&DAT_202ae988,0x17);
+  FUN_680536a0(&DAT_202ae9e0,0x18);
+  FUN_680536a0(&DAT_202aea38,0x19);
+  FUN_680536a0(&DAT_202aea90,0x1a);
+  FUN_680536a0(&DAT_202aeae8,0x1b);
+  FUN_680536a0(&DAT_202aeb40,0x1c);
+  FUN_680536a0(&DAT_202aeb98,0x1d);
+  FUN_680536a0(&DAT_202aebf0,0x1e);
+  FUN_680536a0(&DAT_202aec48,0x1f);
+  return;
+}
+

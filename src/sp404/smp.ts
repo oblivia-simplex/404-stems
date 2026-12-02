@@ -18,9 +18,12 @@ export function readSmpHeader(buf: Buffer): { rate: number; channels: number; bi
 }
 
 export function readSmp(file: string): Sample {
-  const buf = fs.readFileSync(file);
+  return decodeSmp(fs.readFileSync(file), file);
+}
+
+export function decodeSmp(buf: Buffer, name = "sample"): Sample {
   const { rate, channels, bits } = readSmpHeader(buf);
-  if (bits !== 16) throw new Error(`${file}: unsupported bit depth ${bits}`);
+  if (bits !== 16) throw new Error(`${name}: unsupported bit depth ${bits}`);
   const frames = Math.floor((buf.length - SMP_HEADER_SIZE) / (2 * channels));
   const left = new Float32Array(frames);
   const right = new Float32Array(frames);

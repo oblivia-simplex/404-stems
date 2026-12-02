@@ -1,7 +1,7 @@
 // Keeps one connection to the unit for the server: opened when needed, closed when idle so
 // Roland's own app can use the port, and running at most one project copy at a time.
 import { Sp404Device, findSerialPort, openSerialTransport } from "./device.js";
-import { DeviceProject, DownloadProgress, listProjects, downloadProject } from "./projects.js";
+import { DeviceProject, DevicePad, DownloadProgress, listProjects, listPads, downloadProject, downloadPad } from "./projects.js";
 
 export type DeviceOpener = () => Promise<Sp404Device | undefined>;
 
@@ -58,18 +58,33 @@ export class DeviceLink {
     await d?.close().catch(() => undefined);
   }
 
-  /** Projects on the unit, or undefined when no unit is connected. */
-  async projects(): Promise<DeviceProject[] | undefined> {
+  // One short exchange with the unit; undefined when no unit is connected.
+  private async use<T>(fn: (dev: Sp404Device) => Promise<T>): Promise<T | undefined> {
     if (this.job?.state === "running") throw new Error("A project is being copied. Try again when it's done.");
     try {
       const dev = await this.device();
-      const list = dev && (await listProjects(dev));
+      const out = dev && (await fn(dev));
       this.release();
-      return list;
+      return out;
     } catch (err) {
       await this.drop(); // a stale connection (unit unplugged, say) gets reopened next time
       throw err;
     }
+  }
+
+  /** Projects on the unit, or undefined when no unit is connected. */
+  projects(): Promise<DeviceProject[] | undefined> {
+    return this.use(listProjects);
+  }
+
+  /** The pads with samples in one project, or undefined when no unit is connected. */
+  pads(slot: number): Promise<DevicePad[] | undefined> {
+    return this.use((dev) => listPads(dev, slot));
+  }
+
+  /** Copy one pad's sample and its project's PADCONF.BIN into `dest`; false when no unit is connected. */
+  async pad(slot: number, pad: number, dest: string): Promise<boolean> {
+    return (await this.use((dev) => downloadPad(dev, slot, pad, dest).then(() => true))) ?? false;
   }
 
   /** Start copying a project; progress is read back with `status`. */

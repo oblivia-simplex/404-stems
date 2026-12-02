@@ -315,6 +315,20 @@ test("VINYL: chromatic notes shift pitch and speed together", () => {
   assert.ok(Math.abs(end - expect) < 5, `ended at ${end}, expected ~${expect}`);
 });
 
+test("a stored note replaces the pad's PITCH; hits with no note follow it", () => {
+  // Measured against a bounce from the unit (NO_TOMORROW chain 1): on F9 and F5 (PITCH +3) notes played 3 semitones
+  // below PITCH + note, and B2 (PITCH +12) played its 0x8D hit an octave below PITCH.
+  const ends = (words: Record<number, number>, note: object) => {
+    const p = project({ samples: [{ pad: 0, left: dc(2000), words }], patterns: [{ number: 1, notes: [{ tick: 0, pad: 0, ...note }] }] });
+    return lastSound(renderStems(p, [1], {}, CUT).mix);
+  };
+  const near = (end: number, semitones: number) => assert.ok(Math.abs(end - 1999 / Math.pow(2, semitones / 12)) < 5, `ended at ${end}`);
+  near(ends({ [W.pitch]: 12 }, {}), 12); // no note stored: the pad's PITCH
+  near(ends({ [W.pitch]: 12 }, { flagged: true }), 0); // 0x8D: the sample's own pitch
+  near(ends({ [W.pitch]: 3 }, { note: -4 }), -4); // chromatic note
+  near(ends({ [W.pitch]: 3 }, { note: 5, flagged: true }), 5); // 0x92
+});
+
 test("samples at other rates are resampled to 48 kHz", () => {
   const dir = writeProject(tempDir(), { samples: [{ pad: 0, left: dc(1000) }], patterns: [{ number: 1, notes: [{ tick: 0, pad: 0 }] }] });
   // Rewrite the sample's rate field to 24 kHz.

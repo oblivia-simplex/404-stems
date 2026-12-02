@@ -138,10 +138,12 @@ test("pattern: long gaps are bridged by filler records", () => {
   assert.equal(p.ticks, 4 * 1920);
 });
 
-test("pattern: chromatic notes (stored as semitones + 13; 0 = not chromatic)", () => {
-  const p = readPattern(write("P", makePattern([{ tick: 0, pad: 1, note: 7 }, { tick: 10, pad: 1, note: -12 }, { tick: 20, pad: 1, note: 12 }])), 1);
-  assert.deepEqual(p.events.map((e) => e.note), [7, -12, 12]);
-  assert.deepEqual(p.events.map((e) => e.raw[3]), [20, 1, 25]);
+test("pattern: notes (stored as semitones + 13; 0 = no note stored)", () => {
+  const p = readPattern(write("P", makePattern([{ tick: 0, pad: 1, note: 7 }, { tick: 10, pad: 1, note: -12 }, { tick: 20, pad: 1, note: 12 }, { tick: 30, pad: 1 }, { tick: 40, pad: 1, flagged: true }])), 1);
+  assert.deepEqual(p.events.map((e) => e.note), [7, -12, 12, 0, 0]);
+  assert.deepEqual(p.events.map((e) => e.raw[3]), [20, 1, 25, 0, 0x8d]);
+  // 0x8D stores a note (the sample's own pitch); 0 stores none, so the hit follows the pad's PITCH.
+  assert.deepEqual(p.events.map((e) => e.pitched), [true, true, true, false, true]);
 });
 
 test("pattern: an unflagged 12 is a semitone down (measured on the unit)", () => {

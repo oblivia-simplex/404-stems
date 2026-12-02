@@ -1,0 +1,799 @@
+address	name	strings (in order of use)
+0x67fa7a98	FUN_67fa7a98	tk_ext_tsk was called in the dispatch disabled
+0x67fa7af6	FUN_67fa7af6	tk_exd_tsk was called in the task independent | tk_exd_tsk was called in the dispatch disabled
+0x67fa8098	FUN_67fa8098	dW$
+0x67fa8164	FUN_67fa8164	dW$
+0x67fa821c	FUN_67fa821c	dW$
+0x67fa836a	FUN_67fa836a	dW$
+0x67fa9248	FUN_67fa9248	sdd
+0x67fa9360	FUN_67fa9360	PW$ | sdd
+0x67fa9468	FUN_67fa9468	sdd
+0x67fa94fa	FUN_67fa94fa	sdd
+0x67fa95d8	FUN_67fa95d8	sdd
+0x67fa96ae	FUN_67fa96ae	sdd
+0x67fa97cc	FUN_67fa97cc	sdd
+0x67fa98d8	FUN_67fa98d8	sdd
+0x67fa9d48	FUN_67fa9d48	SDR50 | sdd | SDR104 | SDR50/SDR104 setup error | DDR50 | DDR50 setup error. | DS/SDR12 | HS/SDR25 | HighSpeed setup error.
+0x67faa2e2	FUN_67faa2e2	WriteProtect On | WriteProtect Off | sdd
+0x67faa554	FUN_67faa554	sdd
+0x67faa60e	FUN_67faa60e	sdd
+0x67faa850	FUN_67faa850	sdd
+0x67faaaf8	FUN_67faaaf8	sdd
+0x67faae14	FUN_67faae14	sdd
+0x67fab006	FUN_67fab006	sdd
+0x67fab140	FUN_67fab140	sdd
+0x67fab310	FUN_67fab310	sdd
+0x67fab3fe	FUN_67fab3fe	sdd
+0x67fab44a	FUN_67fab44a	sdd
+0x67fab67c	FUN_67fab67c	sdd
+0x67fab6ce	FUN_67fab6ce	sdd
+0x67fab746	FUN_67fab746	sdd
+0x67fab828	FUN_67fab828	Detect removal. | sdd
+0x67fab8b4	FUN_67fab8b4	sdd | Detect Insert.
+0x67fabab4	FUN_67fabab4	sdd
+0x67fabbca	FUN_67fabbca	sdd
+0x67fabde2	FUN_67fabde2	sda
+0x67fac3a2	FUN_67fac3a2	%s%d,Start:%d,Size:%d,Buf:0x%08x, | %s%d
+0x67fac48a	FUN_67fac48a	%s%d,Start:%d,Size:%d,Buf:0x%08x, | %s%d
+0x67fac8de	FUN_67fac8de	\W$
+0x67fac9ec	FUN_67fac9ec	sdd
+0x67facb78	FUN_67facb78	\W$ | sdd
+0x67facc32	FUN_67facc32	\W$ | sdd
+0x67facd8a	FUN_67facd8a	sdd | \W$
+0x67facf70	FUN_67facf70	sdd
+0x67fad03a	FUN_67fad03a	sdd
+0x67fad118	FUN_67fad118	\W$
+0x67fad16c	FUN_67fad16c	sdd
+0x67fad31e	FUN_67fad31e	sdd
+0x67fad446	FUN_67fad446	sdd | %s,CMD%d
+0x67fad574	FUN_67fad574	sdd
+0x67fad776	FUN_67fad776	sdd
+0x67fad7ce	FUN_67fad7ce	sdd | %s,CMD%d
+0x67fad89e	FUN_67fad89e	sdd
+0x67fad8f2	FUN_67fad8f2	sdd | %s,CMD%d
+0x67fada7c	FUN_67fada7c	sdd | %s,CMD%d
+0x67fadc1c	FUN_67fadc1c	sdd | %s,CMD%d
+0x67faddfa	FUN_67faddfa	sdd
+0x67fadee4	FUN_67fadee4	\W$
+0x67fadf7a	FUN_67fadf7a	sdd | %s,CMD%d
+0x67fae0dc	FUN_67fae0dc	%s,CMD%d
+0x67fae320	FUN_67fae320	\W$
+0x67fae3fa	FUN_67fae3fa	%s,CMD%d
+0x67fae490	FUN_67fae490	%s,CMD%d
+0x67faf626	FUN_67faf626	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67faf6ce	FUN_67faf6ce	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67faf7b0	FUN_67faf7b0	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67faf8ba	FUN_67faf8ba	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67faf966	FUN_67faf966	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67fafa12	FUN_67fafa12	%s,ACMD%d,CmdReg:0x%08x,ArgReg:0x%08x | %s,ACMD%d
+0x67fafb0e	FUN_67fafb0e	sdb_Sem | sdb_Flg | sda_Sem | sda_Flg
+0x67fb23d4	FUN_67fb23d4	`W$
+0x67fb2576	FUN_67fb2576	dW$
+0x67fb277e	FUN_67fb277e	%s:%d-%d | ,,, | ,0x%08x,%d,%d
+0x67fb3a88	FUN_67fb3a88	*** assertion failed:  | , file  | , line 
+0x67fb50a0	FUN_67fb50a0	NAN | nan | INF | inf
+0x67fb56fc	FUN_67fb56fc	SIGABRT: Abnormal termination
+0x67fb5cd8	FUN_67fb5cd8	!ERROR! init_kernel
+0x67fb5cfa	FUN_67fb5cfa	!ERROR! start_system
+0x67fb5d9c	FUN_67fb5d9c	cpu | tkdev | task | semaphore
+0x67fb5dc4	FUN_67fb5dc4	eventflag | mailbox | messagebuffer | rendezvous | mutex | memorypool | fix_memorypool | cyclichandler | alarmhandler | subsystem | timer | init_task can not started
+0x67fb5e5e	FUN_67fb5e5e	 : module initialize error
+0x67fb5f9c	FUN_67fb5f9c	SIGRTRED: Redirect: can't open: 
+0x67fb6b14	FUN_67fb6b14	INFINITY
+0x67fc4100	FUN_67fc4100	&#F'
+0x67fc8080	FUN_67fc8080	@x}
+0x67fcd140	FUN_67fcd140	%d/%d : PAD %s-%d
+0x67fcdf08	FUN_67fcdf08	%s%s | B:/ | ROLAND/SP-404MKII/PTN | "W8F
+0x67fd5218	FUN_67fd5218	B:/
+0x67fd7340	FUN_67fd7340	A:/ROLAND/FANTOM/PAD_SMPL/ | A:/LIBRARY/ | A:/ROLAND/FANTOM/KBD_SMPL/ | A:/_rec.bin
+0x67fde7e8	FUN_67fde7e8	-./0
+0x67fe1428	FUN_67fe1428	-./0
+0x67fe1ec8	xml_header	xml | version | 1.0 | ROLAND_SP404MKII_PATTERN_CHAIN | REPEAT | CURRENT | PTN | NUMBER
+0x67fe7588	FUN_67fe7588	0123,-./()*+$%&'x
+0x67fe7928	FUN_67fe7928	0123,-./()*+$%&'x
+0x67fea9b0	FUN_67fea9b0	r+b | w+b
+0x67fead88	FUN_67fead88	IMG
+0x67feb968	FUN_67feb968	o4)
+0x67ff48b8	FUN_67ff48b8	[ASCII] | ('%c')%3d | Bypass | BYPASS | [/5] | [/3] | [*10] | [dly_time_bpm] | [reso_root] | [dly_damp] | [pan] | L64 | MUSICAL-NOTES | L128 | %02dR | L%02d | 000000h | %06Xh | [EQGAIN] | [EQQ] | %+d.%d | 00000000h | %08Xh | -%d.%d | D100:0W | D255:0W | D%d:%dW | [fdrv_freq] | T)$ | %+*d |  %*d | %c%d.%0*d | [EQFREQ] | [msec] | [iso_level] | [rev_locut] | [rev_hicut] | [tape_echo_eq] | [off_on] | [dly_time] | D%02d:%02dW | IC$ | +E$ | [reso_scale] | "I$ | [db_level256] | [satu_freq] | R%d | [balance] | L%d | [hprs_note] | L;$ | [dly_hi_cut] | [dly_hi_damp_f] | [dly_lo_damp_f] | [cr_filter] | :($ | [eq_lo_freq] | [eq_mid_freq] | I$$ | [eq_hi_freq] | [msdly_hf_damp] | [cldly_pitch] | [length_bpm]
+0x67ff5a28	FUN_67ff5a28	tW$
+0x67ff5a30	FUN_67ff5a30	tW$
+0x67ff5ab2	FUN_67ff5ab2	tW$
+0x67ff6468	FUN_67ff6468	   Please, |   No SKIP BACK
+0x67ff65b8	FUN_67ff65b8	   Please, |   No SKIP BACK
+0x67ff8b88	FUN_67ff8b88	   Please, |   No SKIP BACK
+0x67ff8c50	FUN_67ff8c50	%s/PROJECT_%02d/%s
+0x67ffa6e8	FUN_67ffa6e8	HW$
+0x67ffa72c	FUN_67ffa72c	HW$
+0x67ffa76a	FUN_67ffa76a	HW$
+0x67ffa790	FUN_67ffa790	HW$
+0x67ffa7b8	FUN_67ffa7b8	HW$
+0x67ffa7dc	FUN_67ffa7dc	HW$
+0x67ffa85c	FUN_67ffa85c	HW$
+0x67ffa88e	FUN_67ffa88e	HW$
+0x67ffa8c0	FUN_67ffa8c0	HW$
+0x67ffa8de	FUN_67ffa8de	HW$
+0x67ffa90a	FUN_67ffa90a	HW$
+0x67ffa92c	FUN_67ffa92c	HW$
+0x67ffa9bc	FUN_67ffa9bc	hW$
+0x67ffbbe0	FUN_67ffbbe0	@x}
+0x67ffc920	FUN_67ffc920	OFF
+0x67ffe008	FUN_67ffe008	A:/BKUP | Prj:%d %d/%ld %s | A:/BKUP/BKUP%1d | B:/ROLAND/SP-404MKII | %s/BKUP%02d.bin
+0x67ffe888	FUN_67ffe888	%s/ | %ld/%ld | %s/BKUP%02d.bin | %s/FACTORY.svd | B:/ROLAND/SP-404MKII | %s%s%02d | /PROJECT_ | SMPL | PICTURE
+0x67fff7c0	FUN_67fff7c0	A:/BKUP/BKUP%1d
+0x6800a860	FUN_6800a860	AUDIO TASK
+0x6800a9e0	FUN_6800a9e0	CHMIAlarmServer::mList
+0x6800aa68	FUN_6800aa68	CONSOLE TASK
+0x6800ad30	FUN_6800ad30	FILEIF TASK
+0x6800adc8	FUN_6800adc8	CMsgBroadcaster::mList
+0x6800ae88	FUN_6800ae88	CMsgBroadcaster::mList
+0x6800af30	FUN_6800af30	CMsgBroadcaster::mList
+0x6800afa0	FUN_6800afa0	CMsgBroadcaster::mList
+0x6800b110	FUN_6800b110	CMsgBroadcaster::mList
+0x6800b210	FUN_6800b210	CMsgBroadcaster::mList
+0x6800b298	FUN_6800b298	CMsgBroadcaster::mList
+0x6800b428	FUN_6800b428	LOOPER TASK | LOOPER BACKGROUND TASK
+0x6800b5b8	FUN_6800b5b8	MIDI RX TASK
+0x6800b9a8	FUN_6800b9a8	A:/IMPORT
+0x6800ba38	FUN_6800ba38	PANEL TASK
+0x6800bad8	FUN_6800bad8	PARAM TASK
+0x6800bf38	FUN_6800bf38	SMPL TASK | SMPL CHARGE TASK | SMPL FROM INTERRUPT TASK | SMPL CHARGE POLLING TASK | SMPL REC TASK | SMPL END FROM INTERRUPT TASK | MIDI SYNC TASK | SMPL PLAY START
+0x6800c538	FUN_6800c538	Sys task
+0x6800cc10	FUN_6800cc10	0123,-./()*+$%&'x
+0x680101a8	FUN_680101a8	%s/QSPI.bin
+0x68010240	FUN_68010240	SMPLClipCopy
+0x68010278	FUN_68010278	SMPLClipMove
+0x680106f0	FUN_680106f0	B:/FCTRY
+0x680108c8	FUN_680108c8	%s/QSPI.bin
+0x68010950	FUN_68010950	G:/xpage/work1/pages/circus_man_2.bmp | G:/xpage/work1/pages/circus_man_3.bmp | G:/xpage/work1/pages/circus_man_4.bmp | G:/xpage/work1/pages/circus_man.bmp
+0x68010b80	FUN_68010b80	%s/QSPI.txt | /////BUS3_BACK_ADD///// | /////LAST_PROJECT///// | /////BUS0_FRNT_ADD///// | /////BUS0_BACK_ADD///// | /////BUS3_FRNT_ADD///// | 0x%08x | /////SUBPAD///// | /////BUS3_FRNT///// | /////FINALIZER 05///// | /////BUS0_FRNT/////
+0x68011450	FUN_68011450	&amp; | &lt; | &gt; | &quot; | &apos;
+0x68011c68	FUN_68011c68	B:/ROLAND
+0x68011f90	FUN_68011f90	B:/ROLAND/SP-404MKII/PROJECT_%02d | A:/EXPORT/PROJECT/PROJECT_%02d
+0x68012c40	FUN_68012c40	A:/MIRXRT1060-EVK.bin
+0x68013378	FUN_68013378	Copy %s>>%s
+0x6801408a	FUN_6801408a	A:/IMPORT | A:/EXPORT | A:/BKUP | Deleting... | Importing on | A:/ | nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnNORMALIZE SMPL %ld : err%d | gSmplMgr.Move Remote opened: %d 
+0x68016b00	FUN_68016b00	B:/tmp.SMP
+0x680180a8	FUN_680180a8	ID3
+0x6801a618	FUN_6801a618	%010d
+0x6801afb8	multipad_export_paths	P%d_%s | %s/MULTIPAD/%s/PTN_%s-%d/PAD_%s_%02d_%s.WAV | PAD_%s_%02d | %s/MULTIPAD/%s/PTN_%s-%d/PAD_%s.WAV | B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT | %s/PROJECT_%02d/%s/ | A:/EXPORT
+0x6801c3c0	FUN_6801c3c0	%d-%02d %s.WAV
+0x6801c5a0	FUN_6801c5a0	A:/EXPORT/SAMPLE/
+0x6801c5d0	FUN_6801c5d0	%s/P%d_%s/%s/ | A:/EXPORT/PROJECT | %s/%s/%s/
+0x6801c660	FUN_6801c660	%s/PROJECT_%02d/%s/ | B:/ROLAND/SP-404MKII
+0x6801c690	FUN_6801c690	B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT | SMPL | %s/PROJECT_%02d/%s/
+0x6801ca28	FUN_6801ca28	A:/
+0x6801cbf0	FUN_6801cbf0	PICTURE | %s/P%d_%s/%s/ | A:/EXPORT/PROJECT | %s/%s/%s/
+0x6801cc80	FUN_6801cc80	SMPL | %s/P%d_%s/%s/ | A:/EXPORT/PROJECT | %s/%s/%s/
+0x6801d5a0	FUN_6801d5a0	%s/P%d_%s/%s | A:/EXPORT/PROJECT | %s/%s/%s
+0x6801d630	FUN_6801d630	B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT | SMPL | %s/PROJECT_%02d/%s
+0x6801d7e8	FUN_6801d7e8	B:/FCTRY/FACTORY.svd | B:/FCTRY
+0x6801d9b8	FUN_6801d9b8	PICTURE | %s/P%d_%s/%s | A:/EXPORT/PROJECT | %s/%s/%s
+0x6801da48	FUN_6801da48	SMPL | %s/P%d_%s/%s | A:/EXPORT/PROJECT | %s/%s/%s
+0x6801dba8	FUN_6801dba8	G:/XPAGE/WORK1/icon/ARROW_SL | G:/XPAGE/WORK1/icon/ARROW_SR
+0x6801e928	FUN_6801e928	%s/P%d_%s/%s | A:/EXPORT/PROJECT | %s/%s/%s
+0x6801f928	project_dir_path	%s/PROJECT_%02d | B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT
+0x6801fc10	FUN_6801fc10	%s/P%d_%s/ | A:/EXPORT/PROJECT
+0x68021728	FUN_68021728	A:/IMPORT
+0x680235d2	file_type_by_ext	PADCONF.BIN | QSPI.bin | .CHN | .chn | .SMP | .smp | .AIF | .aif | .BMP | .bmp | .BIN | .bin
+0x68023970	FUN_68023970	%s\%s
+0x68023c38	FUN_68023c38	A:/ROLAND | %s\%s
+0x68024070	FUN_68024070	A:/MIRXRT1060-EVK.bin
+0x68025248	FUN_68025248	BMC: %s | BMC:%s
+0x68027de8	FUN_68027de8	A:/FACTORY*.SVD | %s%s | A:/ | B:/FCTRY | B:/FCTRY/FACTORY.SVD
+0x6802a930	FUN_6802a930	a:MIRXRT1060-EVK.bin
+0x6802b262	update_app1	a:/SP404MKII_APP1.bin
+0x6802b2f8	FUN_6802b2f8	a:/SP404MKII_APP1U.bin
+0x6802b900	FUN_6802b900	A:/FACTORY*.svd
+0x6802bd70	FUN_6802bd70	/..
+0x6802f600	FUN_6802f600	-\|/%d. EMS MODE%c | SDCard : Ejc. | SDCard : Ins. | `x1(
+0x6802f678	FUN_6802f678	SW OFF: %s | ENC %s: %4d | SW O N: %s | A/D %s: %4d | Illegal ENC Num! | Illegal A/D Num! |                     
+0x6802f9c0	FUN_6802f9c0	 H  | INV |  L 
+0x68030888	FUN_68030888	G:/XPAGE/WORK1/ANIME/animeConfirmButton_2_2
+0x680311f0	FUN_680311f0	. . . | . .
+0x680314a8	FUN_680314a8	ALERT | ERROR | MESSAGE | 0F)F"FKF
+0x68031808	FUN_68031808	IMG
+0x68031bf0	FUN_68031bf0	GUI Disp Pebug Guide | USB DRIVER | ROUTING | GUI Disp Debug Heap | DISP_HEAP | --- | DISP_GUIDE | PAN | _L)
+0x68031e80	FUN_68031e80	o4)
+0x68032450	FUN_68032450	-./0
+0x68032af8	FUN_68032af8	%ld[min] | %ld%%
+0x68032ec8	sys_setting_name	USB In | MFX Top | DJ Mode TS type | SYNC Delay | Bend SYNC(DJ) | Bend Sens(DJ) | FileSystem | Bank Mute | App Auto Connect | Start-up screen | SOURCE | TARGET | THRESHOLD | RATIO | RELEASE | GAIN | --- | Undefined | Load Project | EFX Knob Mode | Edit Knob Mode | Curve Type | MaxVel | Threshold | Trig Span | Output Assign | Metronome:REC | Metronome:PTN | Click Level | Count-In:REC | Count-In:PTN | MIDI Sync | MIDI Sync Out | SyncOut USB | MIDI Ch | Device ID | Soft Through | USB-MIDI Thru | Driver | Phones Out | USB Out | Attenuator | Input Gain | Line Out | Noise Gate | BPM Auto Dtct | BPM Dtct Rng | Rec Trigger | Auto Trig Level | LED Brightness | LED Glow  | Scrn Saver Time | Mute Bus | QSPI Data Version | Direct FX1 | Direct FX2 | Direct FX3 | Direct FX4 | Direct FX5 | Input FX | Input Bus | Favorite | Sub Pad Mode | BUS1 Color | BUS2 Color | DRY Color | Pad LED Mode | PAD-%d | Scrn Saver Type | Pad MUTE | SEQ Note Out | PTN Change Mode | Pop-up Time | MARK Function | DRY Routing | Reverse Type | PC Rx | MIDI Mode | Note offset | Pad MIDI Channels | Anti Feedback | PAD Note Out | MIDI EXT SRC | DISP_GUIDE
+0x68033728	FUN_68033728	%ldms | %4ld
+0x68034800	FUN_68034800	o4)
+0x68034cf0	FUN_68034cf0	---
+0x680352a0	FUN_680352a0	TMP | PNL | SMPL | PTNSEQ | SYS
+0x680353f8	FUN_680353f8	%4ld
+0x68035498	FUN_68035498	%4ld
+0x680358a8	FUN_680358a8	B:/_BackSamplingRec.bin | Looper Sample
+0x68036540	FUN_68036540	Please reset RATE | Undo |    Overdub | Redo
+0x68037708	FUN_68037708	G:/xpage/work1/pages/bg_3row_m2_a
+0x68037b98	FUN_68037b98	Mix Sample
+0x680387b0	FUN_680387b0	POP_UP:%d
+0x68038bc0	FUN_68038bc0	fmt  | data
+0x68039480	FUN_68039480	MoveTo | SetXPos | SetYPos
+0x68039fc0	FUN_68039fc0	TEST MENU  [Ent]
+0x6803e138	FUN_6803e138	B:/FCTRY/FACTORY.SVD
+0x680471d0	FUN_680471d0	G:/xpage/work1/pages/bg_3row_m2_a
+0x68047480	FUN_68047480	BPM from BANK | BPM from PAD | Undo | Please reset RATE | Redo |    Overdub
+0x68047ae0	FUN_68047ae0	STOP PADs
+0x68048078	FUN_68048078	NO SAMPLE
+0x68048130	FUN_68048130	Press Pad to START | XITEM_STATIC_STR(%d,%d, "%s", %d, %d, %d, %d)
+0x68048fb0	FUN_68048fb0	PAD MUTE MODE
+0x68049610	FUN_68049610	%d %d %d %d %d
+0x680497e0	FUN_680497e0	NO SAMPLE
+0x68049d18	FUN_68049d18	BANK %s | Solo OFF | Solo ON |    Please, | * S | MOTION OFF | MOTION PAGE | Not Available | Select PAD | MOTION ON | MOTION ERASE | MOTION REC | PAD MUTE MODE |   No SKIP BACK | REHEARSAL
+0x6804d0a0	FUN_6804d0a0	MIDI Buffer Full
+0x6804d238	FUN_6804d238	NO SAMPLE
+0x6804e590	FUN_6804e590	G:/xpage/work1/pages/bg_3row_m2_a
+0x6804e900	FUN_6804e900	XITEM_VALUE_BOX(%d, %d, %d, %d, %d, %d, %d, %d, VAL_ONLY_MID) | XITEM_SERATO_PLAY_STOP(%d, %d, %d, %d, %d, %d, %d) | %d, %d, %d, %d, %d, %d, %d | XITEM_DJ_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d) | XITEM_CROSSFADE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, %d, "%s", "%s")
+0x6804ee18	FUN_6804ee18	C1:DECK1 | C2:DECK2 | C3:MONITOR | C3:XFADE
+0x6804f180	FUN_6804f180	Not Available. | EFX Knob Catch | EFX Knob Direct
+0x6804f6c8	FUN_6804f6c8	IMPORT:%s to PAD %d | A:/IMPORT
+0x6804f7f0	FUN_6804f7f0	%d/%d[%s-%d]%s | IMPORT:%s to PAD %d | %d/%d[%s-%d] BPM Detect | Invalid Format %s
+0x6804fc48	project_folder_size	B:/ | Folder size = %ld | %s/SMPL/ | %s/SMPL | %s/PTN/ | %s/PTN | %s/PICTURE/ | %s/PICTURE | %s/PADCONF.BIN
+0x68051158	FUN_68051158	NO NAME     | PF2_DU | FAT12 | FAT16 | FAT32
+0x68051464	FUN_68051464	lW$
+0x68051f60	FUN_68051f60	(%05ld) %s | (-----) %s
+0x68052360	FUN_68052360	%1d %s | %ld | %c%02d.%s |  %02d.%s | O N | INV
+0x68052ab0	FUN_68052ab0	>%s
+0x68053c50	FUN_68053c50	[Bar]
+0x68055eb8	FUN_68055eb8	A:/BKUP/BKUP%1d
+0x680564b4	FUN_680564b4	TW$
+0x68056526	FUN_68056526	sdd
+0x68056568	FUN_68056568	sdd
+0x680565a6	FUN_680565a6	sdd | TW$
+0x680566a8	FUN_680566a8	TW$ | sdd
+0x68056786	FUN_68056786	sdd
+0x680569d0	FUN_680569d0	/SP404REMOTE//
+0x6805b5d8	FUN_6805b5d8	%s_%.02d.CHN | PATTERNCHAIN
+0x6805b6f8	FUN_6805b6f8	B:/ROLAND/SP-404MKII | %s%s%02d | /PROJECT_ | SMPL | PICTURE
+0x6805bd60	FUN_6805bd60	XITEM_BG_STRING | XITEM_FRAME_RECT | XITEM_LINE | XITEM_HLINE | XITEM_VLINE | XITEM_WALLPAPER | XITEM_BACKGROUND | XITEM_BACKGROUND_FADE | XITEM_BG_IMAGE | XITEM_FADE_RECT | XITEM_FADE_RECT_INDV | XITEM_XFADE_RECT | XITEM_YFADE_RECT | XITEM_FLOAT_WINDOW | XITEM_FLOAT_WINDOW2 | XITEM_BOX_LINE | XITEM_SET_VALUE_COLOR | XITEM_CLEAR | XITEM_HELP_BUTTON | XITEM_PATH | XITEM_HELP_FILE | XPRM_VALUE_POS | XPRM_VALUE_WIDTH | XPRM_VALUE_FONT | XPRM_VALUE_BOX | XPRM_VALUE_BOX1 | XPRM_VALUE_BOX_RO | XPRM_WATCH_SCRIPT | XPRM_WATCH_CURSOR | XPRM_SET_VALUE | XPRM_SET_CURSOR | XPRM_FIND_CURSOR | XITEM_FKEY | XITEM_EXIT | XITEM_DEBUG_STR | XITEM_INCLUDE
+0x6805ce50	FUN_6805ce50	xW$
+0x6805f6b0	FUN_6805f6b0	EXFAT   
+0x6806648c	FUN_6806648c	..\ | ../
+0x68068f82	FUN_68068f82	RRaArrAa
+0x6806ab42	FUN_6806ab42	           
+0x6806b224	FUN_6806b224	*.*
+0x6806cc52	FUN_6806cc52	..\ | ../
+0x6806d304	FUN_6806d304	..\ | ../
+0x68074da0	FUN_68074da0	.           | ..         
+0x68075666	FUN_68075666	NO NAME    
+0x6807a3a0	FUN_6807a3a0	NO NAME    
+0x6807a732	FUN_6807a732	hrPF
+0x680800b0	FUN_680800b0	-./0 | Same EFX
+0x68080418	FUN_68080418	XITEM_DUP_STR(1, %d, "%s", S, %d, %d) | XITEM_LINE(1, 8, %d, 8, "%s", %d) | XITEM_HLINE(1, 17, %d, %d)
+0x680814c8	FUN_680814c8	BUS-%d | %4ld | +%ld | %s%ld | %02ld | %ld:%ld
+0x680835d8	FUN_680835d8	INVALID
+0x68084958	FUN_68084958	<Undefined>
+0x68084d90	FUN_68084d90	A:/
+0x68085148	FUN_68085148	MIDI Buffer Full
+0x680852e8	FUN_680852e8	%s/PROJECT_%02d/%s | B:/ROLAND/SP-404MKII
+0x68086f70	FUN_68086f70	(*,.02468:< | sxvl:%03d,%03d
+0x680876d4	FUN_680876d4	__cxa_guard_acquire detected recursive initialization
+0x68087cd0	FUN_68087cd0	Import is Running | Project export | Sample export | Background Task
+0x68088648	FUN_68088648	INVALID
+0x68088b98	prm_name	TOP | PAN | BPM | DJ Mixer Mode:  | Channel 1: | Channel 2: | CH1 BPM:  | CH2 BPM:  | CH1 TS:  | CH2 TS:  | Cue Mode:  | Connected:  | PROTECT | AD Mode | SCALE: | NOTE: | Fixed Velocity | Roll Size | One Shot Trig | Key | Undefined | Bank Ptn Protect | Sample Status | BPM min :  | Current Pad | DJ Sync: | Parameter | Effect Routing | Bus FX Assign | FX Prm4 | FX Prm5 | FX Prm6 | Effect Limit | Direct Fx1 | Direct Fx2 | Direct Fx3 | Direct Fx4 | Direct Fx5 | BANK A | BANK B | BANK C | BANK D | BANK E | BANK F | BANK G | BANK H | BANK I | BANK J | BANK A VOLUME | BANK B VOLUME | BANK C VOLUME | BANK D VOLUME | BANK E VOLUME | BANK F VOLUME | BANK G VOLUME | BANK H VOLUME | BANK I VOLUME | BANK J VOLUME | STEREO/MONO | LENGTH | START POINT | END POINT | GATE | LOOP | BUS Effect Asgn | MUTE GROUP | TEMPO SYNC | ORIGINAL BPM | Polyphonic | FINE  | PLAY  | VINYL  | PAD LINK | BUS FX Assign | Roll | Attack | Hold | Release | Current Sample | Copy On Location  | ZOOM HORZ | ZOOM VERT | Info Side | Exporting Sample | Preview | Pitch Shift | TS Algo | CHOP ANALYSIS TYPE | EVEN MODE VALUE | LEVEL MODE VALUE | TRANSIENT MODE VALUE | BEAT MODE NOTE | PROC MODE VALUE | LENGTH RATE | OFFSET | WIN TYPE | OVERWRITE | Audio BPM :  | Detect Mode :  | Monitor Level :  | PON Level :  | Routing :  | Smpl Engine Build :  | BPM MIN: | BPM MAX | Chromatic Mode:  | Chromatic Scale:  | Remaining Time | %s %2d | Groove | Humanize
+0x6808a638	FUN_6808a638	A:/IMPORT/PROJECT_%02d | A:/EXPORT/PROJECT/PROJECT_%02d | B:/ROLAND/SP-404MKII/PROJECT_%02d
+0x6808ac28	prm_value_text	MFX%d | %s-%d | %+ld%% | BUS | +%ldcents | P-%d(SD) | DEST:%.02ld | WAIT: IMPORTING %d%% | %04ld | -%02ldms | DEST: PAD %s | L%d | R%d | %.1f | %.10ld | %ld%% | %s%ld | %.3ld | +%ldsemi | BUS-%d | %ld-%ld | P-%d | 1/%ld | x%ld | %ldsemitones | %d.%.2d>%ld | %.1f sec | %ld%s | %2d:%02d:%02d | -%02d:%02d | -%ldcents | %.1f%% | DEST:PRESS PAD   ROLL:CHG FLD | %.1f%%(!)
+0x6808c770	FUN_6808c770	+%d | %d%% | %2ld | %ld Bars | %.1f | %ld%% | %+d | %s-%d | %4ld | +%ld
+0x6808d1e8	ptn_settings_labels	Undefined | TIME SIGN. | BPM | QTZ | LOOP LENGTH | LOOP | COUNT-IN | METRO MODE | REC MODE | SHUFFLE | ERASE:  | VELOCITY | PITCH | MOTION | START | QTZ: | STR: | TAP Quantize | MEAS | LENGTH | SUBSTEP | GUI Disp Pebug Guide | GUI Disp Debug Heap | QTIZE | ST OFST | EXTEND | BALANCE | STATUS | NUM PATTERN | BEAT | CLOCK | METER | QTIZE RESO |  STRENGTH  | SHFL RESO | SHFL RATE | METRO VOL | LED SPEED | LOOP START | GATE | HOLD STEP | CHROMATIC
+0x6808d878	FUN_6808d878	LATENCY FIX OFF | LATENCY FIX ON | Unmute %s - %d | Mute %s - %d | cnt: %d , %d | %s - %d | Not Available |    Please, |   Please, Exit | %s %s |   No SKIP BACK
+0x6808f248	bank_sync_gate_toggle	BANK %s | ROLL << | ROLL >> | BANK %c SYNC ON  | BANK %c SYNC OFF | BANK %c GATE ON  | BANK %c GATE OFF | Not Available | PAD MUTE MODE | %s %s
+0x68091c00	FUN_68091c00	(), ;
+0x68092198	FUN_68092198	BPM Detecting...
+0x68092948	chain_file_name	%s_%02d.CHN | PATTERNCHAIN
+0x68093c90	FUN_68093c90	G:/XPAGE/WORK1/
+0x68094768	FUN_68094768	EMPTY
+0x680947b8	FUN_680947b8	A:/EXPORT/PROJECT | B:/ROLAND/SP-404MKII | %s/PROJECT_%02d/%s/ | SMPL | PICTURE
+0x68094ad8	FUN_68094ad8	B:/ROLAND/SP-404MKII/PROJECT_%02d | A:/EXPORT/PROJECT/PROJECT_%02d
+0x68094ba0	FUN_68094ba0	SP404mkII | SP404mkII Internal Drive
+0x6809a348	FUN_6809a348	B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT | %s/PROJECT_%02d/%s
+0x6809b400	FUN_6809b400	%ld | R%d | %d.%ddB | L%d
+0x6809bb28	FUN_6809bb28	B:/ROLAND/SP-404MKII | A:/EXPORT/PROJECT | %s/PROJECT_%02d/%s
+0x6809bb88	FUN_6809bb88	B:/ROLAND/SP-404MKII/PROJECT_%02d | A:/EXPORT/PROJECT/PROJECT_%02d | BANK%d-%02d.
+0x6809f780	FUN_6809f780	/SP404REMOTE//
+0x680a8910	sx_import_detect	SMPL | PTN | PAD_INFO.BIN | STPINFO.BIN | A:/
+0x680a8a1e	sx_import_padinfo	PADCONF.BIN | %s%07d                 | %s%07d | %s/%s.RIF | %s/%s.WAV | %s/%s.AIF | PTN/ | %s/PTN%05d%s | %sPTN%05d%s
+0x680a9318	FUN_680a9318	A:/IMPORT
+0x680a9478	FUN_680a9478	A:/IMPORT
+0x680ad350	FUN_680ad350	lF Fq | RIFF
+0x680ae598	wav_riff_parse	RIFF | WAVEfmt  | data
+0x680aeb28	FUN_680aeb28	name : %s, %d
+0x680af0f8	FUN_680af0f8	A:/
+0x680b1de8	FUN_680b1de8	A:/FACTORY*.SVD | B:/FCTRY/FACTORY.SVD
+0x680b1ea0	FUN_680b1ea0	SAVED EFX PARAM
+0x680b1f50	FUN_680b1f50	VALUE
+0x680b2f80	FUN_680b2f80	%4ld
+0x680ba9c0	FUN_680ba9c0	MUTE BUS
+0x680bac88	FUN_680bac88	%d %d %d %d %d
+0x680baed8	FUN_680baed8	ALIGN_MID | Cue (Phones Monitor) | XITEM_DUP_STR(%d, %d, "%s", %d, %d, %d, "%s", %d) |  MIXING  | XITEM_CUE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, "%s", "%s")
+0x680bb380	FUN_680bb380	0, 33, 128, 19, WAVE_EDIT
+0x680bbe48	FUN_680bbe48	PAD LINK GROUPS | ALIGN_MID | BANK-PAD | %s - %d | ALIGN_LEFT | XITEM_DUP_STR(%d, %d, "%s", %d, %d, %d, "%s", %d)
+0x680bc338	FUN_680bc338	    Cannot Add | MAX PAD NUMBER
+0x680bc7c8	FUN_680bc7c8	Startup
+0x680bc810	FUN_680bc810	%02d:%02d:%02d.%03d | Panel not respond.
+0x680bcd98	FUN_680bcd98	DATE    eMMC:%4dGB | APP0:  | APP1:  | UPD0:  | UPD1:  |         eMMC:%4dGB | APP0: %s (%s) | APP1: %s (%s) | UPD0: %s (%s) | UPD1: %s (%s) | %s %s
+0x680bd8f8	FUN_680bd8f8	G:/xpage/work1/pages/bg_3row_m2_a | %d, %d, %d, %d, "%s", %d
+0x680bde18	FUN_680bde18	not available | %d, %d, %d, %d, %d | Not Available | BPM RANGE? | %d, %d, %d, %d, "%s", %d
+0x680bea70	FUN_680bea70	Start BPM 
+0x680bee80	FUN_680bee80	Start BPM 
+0x680bef10	FUN_680bef10	Detected %s
+0x680bf148	FUN_680bf148	Playing PAD
+0x680bf470	FUN_680bf470	Out of Range
+0x680c0d70	aiff_parse	AIFF
+0x680c0fe8	FUN_680c0fe8	A:/IMPORT
+0x680c1920	FUN_680c1920	%s-%s
+0x680c2208	FUN_680c2208	%s-%s
+0x680c3518	FUN_680c3518	STD1 | STD | XITEM_VALUE_BOX2(%d, %d, %ld, %ld, %ld, %d, %d, %s, %d) | WATCH_VALUE | WATCH_CURSOR | XITEM_DUP_STR(%d, %d, "%s", %d, %ld, %ld) | XITEM_SCRIPT_BUTTON(%d, %d, "%s", "XSCRIPT_HELP(\"%s\")")
+0x680c43b0	FUN_680c43b0	REPEAT
+0x680c44f0	FUN_680c44f0	%-12s%2d/%2d | *%4d | %c%-12s:%s |  %4d
+0x680c4a58	FUN_680c4a58	Test Done.
+0x680c4b8e	FUN_680c4b8e	     %2d/%2d
+0x680c50c8	FUN_680c50c8	A:/MIRXRT1060-EVK.bin
+0x680c5306	update_app0	a:/SP404MKII_APP0.bin | a:/MIRXRT1060-EVK.bin
+0x680c53b0	FUN_680c53b0	UPDATE SURE? | NO UPDATER | [ENTER] | DO NOT POWER OFF! | UPDATE COMPLETE! | PLEASE POWER OFF | APP0 UPDATER | ----- | APP1 UPDATER
+0x680c5978	FUN_680c5978	COMM
+0x680c5aa0	FUN_680c5aa0	SSND
+0x680c5cc8	FUN_680c5cc8	data
+0x680c5de0	FUN_680c5de0	fmt 
+0x680c5ef0	FUN_680c5ef0	data
+0x680c5f30	FUN_680c5f30	RIFF | WAVE
+0x680c5f90	FUN_680c5f90	fmt 
+0x680c61e8	FUN_680c61e8	DISP_HEAP | --- | DISP_GUIDE
+0x680c6948	FUN_680c6948	%s/image%03d.img | G:/XPAGE/WORK1/wallpaper/wallpaper_%d.img
+0x680c69e0	FUN_680c69e0	%s/image%03d.img | G:/XPAGE/WORK1/wallpaper/wallpaper_%d.img
+0x680c6e60	FUN_680c6e60	exz
+0x680c6ea8	FUN_680c6ea8	Debug Work1
+0x680c7030	FUN_680c7030	XITEM_EFXEDIT(%d, %d, %d, %d
+0x680c70f0	FUN_680c70f0	Debug LCD
+0x680c7d98	FUN_680c7d98	LED TEST Menu | PadLED R:
+0x680c7e80	FUN_680c7e80	Color:0x%x | LED Chk:%s
+0x680c80a0	FUN_680c80a0	Bright:0x%x
+0x680c8100	FUN_680c8100	LED Chk:%s
+0x680c8220	FUN_680c8220	chkPADO n:%d,%d
+0x680c8420	FUN_680c8420	PAD:
+0x680c85b8	FUN_680c85b8	LT000000000000000000000000000000000000000000
+0x680c8778	FUN_680c8778	%s-%d
+0x680c8bc8	FUN_680c8bc8	%.0f
+0x680c8f70	FUN_680c8f70	LEVEL:%3d | BUS  :%3d
+0x680c9328	FUN_680c9328	XITEM_HTAB(0, 0, "%s", %d, %d, 0, 127, %d) | TRIGGER
+0x680c9718	FUN_680c9718	XITEM_PADSET(%d, %d, %d, %d, %d, %d | XITEM_LIST_PRM(%d, %d, %d, %d, %d, %d)
+0x680c9c38	FUN_680c9c38	Select PAD
+0x680c9d20	FUN_680c9d20	RECORDING
+0x680c9f60	FUN_680c9f60	Select PAD
+0x680ca270	FUN_680ca270	XITEM_TIME_REMAIN(%d, %d, %d, %d, %d, %d, %d, %d, "%s")
+0x680ca3e8	FUN_680ca3e8	END Snap OFF | END Snap ON
+0x680caa28	FUN_680caa28	EXT SYNC | C1:CTR1 | C2:CTRL2 | C3:CTRL3 | C1:TEMPO SEL | SUB PAD to TAP
+0x680cb560	FUN_680cb560	%s(%dx) | ENC:ZOOM
+0x680cbcc8	FUN_680cbcc8	G:/xpage/work1/pages/waveedit2 | 0, 9, 128, 43, WAVE_CHOP
+0x680cbe58	FUN_680cbe58	%s-%d
+0x680cc000	FUN_680cc000	Zero-Cross SNAP | Cannot ADD
+0x680ccd28	FUN_680ccd28	AUTO MARK | %d, %d, %d, %d, "%s", %d
+0x680cd2c8	FUN_680cd2c8	%s(%dx) | ENC:ZOOM
+0x680cd4f0	FUN_680cd4f0	G:/xpage/work1/pages/waveedit2 | 0, 9, 128, 43, WAVE_EDIT
+0x680cd630	FUN_680cd630	%s-%d
+0x680cd8d8	FUN_680cd8d8	Zero-Cross SNAP
+0x680ce050	FUN_680ce050	%d, %d, %d, %d, %d, %d | TRUNCATE | %d, %d, %d, %d, "%s", %d
+0x680cf780	FUN_680cf780	ROLAND_SP404MKII_PATTERN_CHAIN | REPEAT | Off | Current | CURRENT | NUMBER
+0x680cfb80	FUN_680cfb80	%s.%d
+0x680cfe20	FUN_680cfe20	%s_%.02d.CHN | PATTERNCHAIN
+0x680cff98	FUN_680cff98	MULTIPAD
+0x680d0d48	FUN_680d0d48	%s_%.02d.CHN | PATTERNCHAIN
+0x680d1848	FUN_680d1848	Error | Device Damaged | No Storage | Storage Busy | Too Long !!! | Invalid Format | ABORT | Not Available | Already Exists! | No Empty Pad | No Chop Point | Err BPM Detect | Err: %s | Invalid File | Format Storage Error | Storage Full! | Storage Protected
+0x680d1b48	FUN_680d1b48	%s %s
+0x680d2018	FUN_680d2018	%s%s | _trunc.bin | dst:%s
+0x680d2700	FUN_680d2700	h&$
+0x680d2958	FUN_680d2958	LEFT ROTATION | RIGHT ROTATION | VALUE | <<< | >>> | %2d
+0x680d2ea8	FUN_680d2ea8	Contrast Check High | LCD Check | Contrast Check Low | Press [ENTER] | Contrast Check Mid | Press [>]: NEXT
+0x680d3288	FUN_680d3288	CONTROLED VIA MIDI | Press [REMAIN] |      %2d/%2d
+0x680d3678	FUN_680d3678	PAD %2d | VALUE %3d
+0x680d3770	FUN_680d3770	B:/FCTRY/FACTORY.SVD
+0x680d38d0	FUN_680d38d0	%d. TEST SET MODE
+0x680d3a88	FUN_680d3a88	1.VBs:%s 2.I2B:%s | 3.DAC:%s 4.ADC:%s | 5.VBt:%s 6.ERM:%s | 7.LED:%s A.ATT:%s | 8.SSP:%s 9.RNG:%s | 10.ADDA_CK&PDN:%s
+0x680d3c18	FUN_680d3c18	-\|/%d. EMI MODE%c | TEST SMPL NUM:%d
+0x680d3d40	FUN_680d3d40	SW OFF: %s | SW O N: %s | ENC %s: %4d | A/D %s: %4d | Illegal ENC Num! | Illegal A/D Num! |                     
+0x680d5b18	FUN_680d5b18	CMsgBroadcaster::mList
+0x680d5dc0	FUN_680d5dc0	B:/
+0x680d6400	FUN_680d6400	B:/
+0x680d6ab0	FUN_680d6ab0	B:/
+0x680d6e80	FUN_680d6e80	MP3 | WAV | AIF | AIFF | SMP
+0x680d6f38	FUN_680d6f38	BUS : %2ld
+0x680d7068	FUN_680d7068	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d70c0	FUN_680d70c0	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d7190	FUN_680d7190	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d7238	FUN_680d7238	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d7290	FUN_680d7290	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d7378	FUN_680d7378	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680d7488	FUN_680d7488	BANK-PAD | %s - %d
+0x680d7a58	FUN_680d7a58	CHROMATIC MODE
+0x680d7b98	FUN_680d7b98	Not Available | ERASE MODE | Please reset RATE |    Overdub | REHEARSAL
+0x680d8bc8	FUN_680d8bc8	Font %10s(%2d) | IconID        %4d | Range      %3d-%3d | FontNum   %3d(%02Xh) | Size(x/y) %3d x%3d
+0x680d8e70	FUN_680d8e70	Debug Font
+0x680d8ff0	FUN_680d8ff0	ABCDEFGHIJKLMNOPQRSTUVWXYZ | abcdefghijklmnopqrstuvwxyz | 0123456789~!@#$%^&*()_+-=
+0x680d93c8	FUN_680d93c8	Debug Menu
+0x680d96e0	debug_param_viewer	Grp= %d, ID= %d, Sub= %d | READ ONLY | Min= %5ld, Max= %5ld, Val=%5ld | Prm S= '%s' <%ld> | Val S= '%s' <%ld> | Ref  = '%s' <%ld> |     M= '%s' <%ld> |     L= '%s' <%ld>
+0x680d9bd8	FUN_680d9bd8	X-Param
+0x680da468	FUN_680da468	(%05ld) %s | (-----) %s
+0x680da670	FUN_680da670	Group %d/%d %-s (%s) |   Item %d/%d
+0x680da750	FUN_680da750	FILE LIST | %d, %d, %d, %d, %d, %d | USB | QSPI0 | DELETE | A:/IMPORT
+0x680daa60	FUN_680daa60	A:/IMPORT
+0x680dab48	FUN_680dab48	MUTE GROUP | PAD | %s - %d | ALIGN_MID | XITEM_DUP_STR(%d, %d, "%s", %d, %d, %d, "%s", %d)
+0x680db028	FUN_680db028	    Cannot Add | MAX PAD NUMBER
+0x680e2618	FUN_680e2618	%d, %d, %d, %d, %d, %d, %d %d
+0x680e58e0	FUN_680e58e0	Normalize at rate %d
+0x680e68d8	FUN_680e68d8	Wait a moment...
+0x680e6b50	FUN_680e6b50	Wait a moment...
+0x680e6d90	FUN_680e6d90	--- | [F] |     | [E] | %s  | %02d/%02d
+0x680e6f38	FUN_680e6f38	%2d/%2d
+0x680e7598	FUN_680e7598	BANK-PAD | %s - %d
+0x680e7c38	FUN_680e7c38	FOLDER ERROR | EMPTY
+0x680e9570	FUN_680e9570	%+d
+0x680e9bb8	FUN_680e9bb8	eMMC Format failure. | Data copy failure. | Put FACTORY*.SVD in SDCARD | please exit page | FCTRY DATA : COPY |              %d |              ERROR | FCTRY DATA : OK | FCTRY DATA : ERROR | FCTRY DATA : FOUND | ALREADY FINISHED | FCTRY DATA : NONE | eMMC FORMAT : OK | FCTRY DATA : FORMAT | NOW eMMC FORMAT | DO NOT REMOVE SDCARD | FCTRY DATA : VERIFY
+0x680ea540	FUN_680ea540	Connect OUT to IN | ...
+0x680ea7e0	FUN_680ea7e0	MUTE=%s | Pressing[ENTER]: On | Press [>]: NEXT | MstVol=%3d,SP=%s
+0x680ea9b0	FUN_680ea9b0	SP-404 Mk2
+0x680eb8c8	FUN_680eb8c8	screen_saver_2.bmp | screen_saver_3.bmp | G:/xpage/work1/pages/sp_series_03.bmp | screen_saver_4.bmp | G:/xpage/work1/pages/sp_series_04.bmp | startup_1.bmp | G:/xpage/work1/pages/roland_logo | startup_2.bmp | G:/xpage/work1/pages/product_logo | screen_saver_1.bmp | G:/xpage/work1/pages/sp_series_01.bmp | G:/xpage/work1/pages/sp_series_02.bmp
+0x680eba38	FUN_680eba38	Undefined | GUI Disp Pebug Guide | GUI Disp Debug Heap | TEMPO | S.FREQ | S.BIT | MODE | ST OFST | BALANCE | DISP_GUIDE | DISP_HEAP | --- | %4ld
+0x680ec210	FUN_680ec210	BACKUP | %d, %d, %d, %d, "%s", %d
+0x680ec280	FUN_680ec280	UTILITY/BACKUP RESTORE 
+0x680ec528	FUN_680ec528	System Init
+0x680ec5b8	FUN_680ec5b8	A:/
+0x680ecb80	FUN_680ecb80	XITEM_LIST_PRM(%d, %d, %d, %d, %d, %d) | Control Pedal | Hold Pedal
+0x680ecca8	FUN_680ecca8	XITEM_HTAB(0, 0, "%s", %d, %d, 0, 127, %d) | FAVORITE
+0x680ece38	FUN_680ece38	Select Favorite
+0x680ed414	FUN_680ed414	%d, %d, %d, %d, %d, %d
+0x680edda8	FUN_680edda8	G:/xpage/work1/pages/waveedit2 | 0, 9, 128, 43,WAVE_DJ_EDIT, %d, %d
+0x680edfe8	FUN_680edfe8	Zero-Cross SNAP | %d, %d, %d, %d, %d, %d
+0x680eec98	FUN_680eec98	EZ-HMI Screen
+0x680eefd8	FUN_680eefd8	push CANCEL to Escape Page.
+0x680ef0c0	FUN_680ef0c0	BAT:%04d
+0x680ef770	FUN_680ef770	Grp= %d, ID= %d, Sub= %d | READ ONLY | Min= %5ld, Max= %5ld, Val=%5ld | Prm S= '%s' <%ld> | Val S= '%s' <%ld> | Ref  = '%s' <%ld> |     M= '%s' <%ld> |     L= '%s' <%ld>
+0x680efbc0	FUN_680efbc0	7SEG_Disp
+0x680efc98	FUN_680efc98	Group %d/%d %-s (%s) |   Item %d/%d
+0x680f03a8	FUN_680f03a8	(%05ld) %s | (-----) %s | KBD   %s  ON  %3d | %4ld 
+0x680f06b0	FUN_680f06b0	KBD   %s OFF  %3d | %4ld 
+0x680f0748	FUN_680f0748	Panel Monitor | Press [SHIFT]+[EXIT] to return.
+0x680f08c0	FUN_680f08c0	Mouse  OFF (x=%3d, y=%3d) | %4ld 
+0x680f09a8	FUN_680f09a8	Mouse   ON (x=%3d, y=%3d) | %4ld 
+0x680f0a28	FUN_680f0a28	Mouse DRAG (x=%3d, y=%3d) | %4ld 
+0x680f0ad0	FUN_680f0ad0	%4ld  | %-12s %3d
+0x680f0b40	FUN_680f0b40	 ON | OFF | %-12s %s | %4ld 
+0x680f0bc8	FUN_680f0bc8	%4ld  | %-12s %3d
+0x680f0c58	FUN_680f0c58	Update Menu | PAD 1: BMC
+0x680f0d18	FUN_680f0d18	%d%%
+0x680f0f68	FUN_680f0f68	Grp= %d, ID= %d, Sub= %d | READ ONLY | Min= %5ld, Max= %5ld, Val=%5ld | Prm S= '%s' <%ld> | Val S= '%s' <%ld> | Ref  = '%s' <%ld> |     M= '%s' <%ld> |     L= '%s' <%ld>
+0x680f13b8	FUN_680f13b8	7SEG_Disp
+0x680f1490	FUN_680f1490	Group %d/%d %-s (%s) |   Item %d/%d
+0x680f1ba0	FUN_680f1ba0	(%05ld) %s | (-----) %s | DEBUG WORK3 (SCREEN SAVER)
+0x680f1e58	FUN_680f1e58	XITEM_YFADE_RECT(%d, %d, %d, %d, 80, 20) | XITEM_DUP_STR(2, 2, "%s", S, %d, %d) | XITEM_HLINE(%d, %d, %d, %d) | XITEM_YFADE_RECT(0,465,799,479,100,130)
+0x680f1fd8	FUN_680f1fd8	Cannot Select: | Max 4 Pads
+0x680f2210	FUN_680f2210	SELECT TARGET PAD
+0x680f2420	FUN_680f2420	Please Select
+0x680f2670	FUN_680f2670	Select PAD
+0x680f2780	FUN_680f2780	Trig AUDIO  | Press Pad to START | XITEM_STATIC_STR(%d,%d, "%s", %d, %d, %d, %d)
+0x680f2930	FUN_680f2930	Select PAD
+0x680f2e40	FUN_680f2e40	XITEM_TIME_REMAIN(%d, %d, %d, %d, %d, %d, %d, %d, "%s")
+0x680f30b0	FUN_680f30b0	END Snap OFF | END Snap ON | Select PAD
+0x680f3618	FUN_680f3618	RECORDING
+0x680f3b78	FUN_680f3b78	Forbidden:selected | Forbidden:is playing
+0x680f46d0	FUN_680f46d0	%d, %d, %d, %d, %d
+0x680f4780	FUN_680f4780	Exchange %s and %s | Move %s to %s | BANK is Protected
+0x680f57b0	FUN_680f57b0	Upate Menu | ImportNum : %d / %d
+0x680f58d8	FUN_680f58d8	Make file system failed. | Make file system completerd.
+0x680f6780	smpl_reply_prm_value	CSmplMsgManager::ReplyPrmValue: id=%d, smpl=%d, retval=%d
+0x680f73f0	smf_pattern_import_done	CSmplMsgManager::SmplPatternImportSMFDone
+0x680f7510	FUN_680f7510	prm 
+0x680f7708	FUN_680f7708	%s%d:%.1fHz | %d%% | %.1f
+0x680f9660	FUN_680f9660	MAX ROLL | %s %s
+0x680f9860	FUN_680f9860	%s %s
+0x680f9a50	FUN_680f9a50	%s %s
+0x680f9cd8	FUN_680f9cd8	Same EFX | o4)
+0x680fa4b8	FUN_680fa4b8	STOP
+0x680fa558	FUN_680fa558	%s %s
+0x680fa7d8	FUN_680fa7d8	thebus:%d, smpl:%d
+0x680fab78	FUN_680fab78	CHAIN EMPTY | Ask PAGE_PTNSEQ_REC_SETTINGS | Not Available | %s %s
+0x680fbeb0	FUN_680fbeb0	G:/xpage/work1/pages/busfx_serial_OFF | G:/xpage/work1/pages/busfx_2x2_OFF | G:/xpage/work1/pages/busfx_2x2 | G:/xpage/work1/pages/busfx_serial
+0x680fc000	FUN_680fc000	ENTER: TYPE %s
+0x680fc188	FUN_680fc188	BUS %d
+0x680fc3b0	FUN_680fc3b0	BUS %d
+0x680fcc90	FUN_680fcc90	%ld/%ld
+0x680fd578	FUN_680fd578	%3d %3d %3d %3d %3d | %3d %3d %3d %3d
+0x680fda68	FUN_680fda68	MUTE: %s | ATT : %s | [DEL] MUTE ON/OFF | [REC] ATT  ON/OFF
+0x680fdb98	FUN_680fdb98	NOW TEST MODE
+0x680fddf0	FUN_680fddf0	RemoveJack: NEXT | MstVol=%3d,SP=%s | MicAtt=%s
+0x680fe0a8	FUN_680fe0a8	Press [REMAIN]: NEXT
+0x680fe418	FUN_680fe418	DEL    REMAIN | B/G    SHIFT | HOLD   EXTSRC
+0x680fe52e	FUN_680fe52e	     %2d/%2d
+0x680ff538	FUN_680ff538	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ff590	FUN_680ff590	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ff660	FUN_680ff660	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ff708	FUN_680ff708	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ff760	FUN_680ff760	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ff848	FUN_680ff848	XITEM_BUSFX(%d, %d, %d, %d, %d, %d
+0x680ffa30	FUN_680ffa30	%d %d %d %d %d | %d, %d, %d, %d | XITEM_DJ_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d) | XITEM_CUE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, "%s", "%s") | XITEM_VALUE_BOX(%d, %d, %d, %d, %d, %d, %d, %d, VAL_ONLY_MID) | XITEM_DJ_PLAY_STOP(%d, %d, %d, %d, %d, %d, %d) | XITEM_CROSSFADE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, %d,"%s", "%s") | XITEM_CROSSFADE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, %d, "%s", "%s")
+0x68100220	FUN_68100220	select Other PAD
+0x68100fb0	FUN_68100fb0	Not Available. | %s:%s | CH1 SELECT | %d, %d, %d, %d, "%s", %d | Added Cue Point | ROLL ON, | CURVE SQUARE | Cannot ADD | FAST CUT | CURVE CUBIC | CURVE LINEAR
+0x681020e8	FUN_681020e8	STOP PADs
+0x681021f0	FUN_681021f0	ROLL not available
+0x68102440	FUN_68102440	Debug Dialog
+0x681024b8	FUN_681024b8	%3d/%3d  [Enter]
+0x68102830	FUN_68102830	Debug MsgBox
+0x681028a8	FUN_681028a8	%3d/%3d  [Enter]
+0x68102908	FUN_68102908	<;;;;;;;;;;;;;;3;;;;;;;;;;;
+0x68102a50	FUN_68102a50	A:/
+0x68102c68	FUN_68102c68	Load Project %02d | A:/
+0x68102e50	FUN_68102e50	%d, %d, %d, %d
+0x681031e8	FUN_681031e8	%d, %d, %d, %d, %d
+0x681034c8	FUN_681034c8	G:/xpage/work1/pages/roland_logo | G:/xpage/work1/pages/product_logo
+0x681036a8	FUN_681036a8	B:/roland/sp-404mkii/project_%02d/PICTURE/startup_1.bmp | B:/roland/sp-404mkii/project_%02d/PICTURE/startup_2.bmp | B:/
+0x681039c0	FUN_681039c0	XITEM_LIST_PRM(%d, %d, %d, %d, %d, %d) | Control Pedal | Hold Pedal
+0x68103c98	FUN_68103c98	Please EXIT
+0x68104158	FUN_68104158	XITEM_VERSION() | XITEM_HTAB(0, 0, "%s", %d, %d, 0, 127, %d) | GENERAL | Dq@
+0x68104370	FUN_68104370	UTILITY MENU | G:/xpage/work1/pages/dummy_icon_neg_30 | G:/xpage/work1/pages/factory_pos_30 | G:/xpage/work1/pages/factory_neg_30 | G:/xpage/work1/pages/set_pos_30 | G:/xpage/work1/pages/set_neg_30 | G:/xpage/work1/pages/pad_set_pos_30 | G:/xpage/work1/pages/pad_set_neg_30 | G:/xpage/work1/pages/efx_set_pos_30 | G:/xpage/work1/pages/efx_set_neg_30 | G:/xpage/work1/pages/sd_format_pos_30 | G:/xpage/work1/pages/sd_format_neg_30 | G:/xpage/work1/pages/dummy_icon_pos_30
+0x68104910	FUN_68104910	COMM
+0x68104a20	FUN_68104a20	FORM | AIFF
+0x68104a90	FUN_68104a90	SSND
+0x68104b40	FUN_68104b40	ENC:Select Sample Color | PAD %c-%02d COLOR: | SAMPLE COLOR SETTING
+0x68104d10	FUN_68104d10	SAMPLE COLOR SETTING
+0x681051b0	FUN_681051b0	data
+0x68105288	FUN_68105288	RIFF | WAVE
+0x681052f8	FUN_681052f8	fmt 
+0x68105b28	FUN_68105b28	CHROMATIC INPUT  | DEST:%s-%d REC TO EXPORT | DEST:-- PLEASE SELECT PAD
+0x68105d50	FUN_68105d50	%d.%d | REC MEAS | G:/xpage/work1/pages/WAIT | PTN:%s-%d
+0x68106b68	FUN_68106b68	Flash0        : %s | Flash1        : %s | SDRAM         : %s | FX-RAM        : %s | USB FUNC      : %s | *NG
+0x68106d90	FUN_68106d90	LEFT   %1d | RIGHT  %1d
+0x68107370	FUN_68107370	Press [>]: NEXT | Osc=%s | MstVol=%3d, Gain=%d
+0x681074b0	FUN_681074b0	A:/ | a:/test.txt
+0x68107798	FUN_68107798	PATTERN CHAIN [%d] | PATTERN CHAIN [%d](*) | -Waiting-
+0x68108508	FUN_68108508	i.MX ReBoot Menu | ENC:SelectMode
+0x681085c8	FUN_681085c8	MODE:eFuse
+0x68108768	FUN_68108768	G:/xpage/work1/pages/STARTUP_2 | G:/xpage/work1/pages/STARTUP_4 | G:/xpage/work1/pages/STARTUP_5 | G:/xpage/work1/pages/STARTUP_3 | G:/xpage/work1/pages/product_logo | G:/xpage/work1/pages/STARTUP_ST | G:/xpage/work1/pages/STARTUP_BF | G:/xpage/work1/pages/STARTUP_1 | G:/xpage/work1/pages/roland_logo
+0x68108978	FUN_68108978	G:/xpage/work1/pages/roland_logo | G:/xpage/work1/pages/product_logo
+0x68108b48	FUN_68108b48	Version
+0x68108c40	FUN_68108c40	IMX:%s | iMX: %s
+0x68108d10	FUN_68108d10	ALL DATA | %d, %d, %d, %d, "%s", %d
+0x68108d80	FUN_68108d80	UTILITY/FACTORY RESET
+0x68108ec0	FUN_68108ec0	System Init |  ` Fik
+0x68109138	FUN_68109138	Not Available
+0x68109240	FUN_68109240	%d %d %d %d %d
+0x68109570	FUN_68109570	MOTION ON | Cannot Delete | MOTION OFF | Cannot Execute | PAD MUTE MODE
+0x68109dc0	FUN_68109dc0	C1:Gain | C1:Attack | C2:Filter | C2:Release | C3:Pan | C3:Tempo | Ctr
+0x6810ad80	FUN_6810ad80	   %s-%d
+0x6810b508	FUN_6810b508	G:/xpage/work1/pages/bg_3row_m2_line | G:/xpage/work1/pages/efx_bus_input
+0x6810b708	FUN_6810b708	o4)
+0x6810baf8	FUN_6810baf8	%01d/%01d |  MFX LIST 1-16  |  MFX LIST 33-48 |  MFX LIST 17-32  | o4)
+0x6810bd20	FUN_6810bd20	 %c
+0x6810c058	FUN_6810c058	o4)
+0x6810ca80	FUN_6810ca80	INVALID_EFX | o4)
+0x6810cd50	FUN_6810cd50	o4) | Same EFX
+0x6810d4e0	FUN_6810d4e0	o4)
+0x6810d818	FUN_6810d818	EFX Type: | INPUT FX Setting
+0x6810df38	FUN_6810df38	BUS3 Bypass | BUS4 Bypass
+0x6810e610	FUN_6810e610	%02d%s%s%d | %02d%s-- | Wait REC %s%d | Bn:%s | %s %d | PATTERN will be | %d.%d. | %s%d%s%s%d | %s%d%s-- | --%s-- | Select Samples | REMAIN: Samples to copy
+0x6810f440	FUN_6810f440	PLAY:%s%d | PAUSE:%s%d
+0x6810f720	FUN_6810f720	%s-%d
+0x6810fe58	FUN_6810fe58	     
+0x6810ff68	FUN_6810ff68	C2:GUIDE | C2:METRO | C3:USER | C3:BACK | CTR | Koala - Sample | Koala - Sequence | Ptn | --- | %s-%d
+0x68110200	FUN_68110200	G:/xpage/work1/pages/NANKIN_LOCK | %.0f | %s-%d
+0x68110a08	FUN_68110a08	%s%d
+0x68110be0	FUN_68110be0	Version: %s
+0x68113e98	FUN_68113e98	Turn power off | FCTRY DATA : ERROR | FCTRY DATA : NONE | EXECUTE eMM WRITE | FCTRY DATA : FOUND | press [REMAIN] start | FCTRY DATA : EXEC | PLEASE WAIT | ... | .... | FCTRY DATA : OK
+0x681141a8	FUN_681141a8	OUTPUT BST :SINE | (Fj
+0x68114388	FUN_68114388	USB Function | Press [>]: NEXT |  On | Off | MstVol=%3d,SP=%s
+0x68114430	FUN_68114430	16 VELOCITY
+0x681144c0	FUN_681144c0	SDCARD:
+0x68114688	FUN_68114688	DEQUEUE EMPTY(%s) | DEQUEUE ERROR(%s):%d
+0x68114730	FUN_68114730	ENQUEU ERROR(%s -> %s):%d
+0x681147c8	FUN_681147c8	FURU WORK3
+0x68114818	FUN_68114818	test
+0x681148c0	FUN_681148c0	FILE LIST | %d, %d, %d, %d, %d, %d | USB | QSPI0 | DELETE | A:/IMPORT
+0x68114bf0	FUN_68114bf0	A:/IMPORT
+0x68114f30	FUN_68114f30	Hello, World! | LCD Bench
+0x681151d0	FUN_681151d0	Press [ ENTER ]
+0x68115298	FUN_68115298	G:/XPAGE/WORK1/ICON/ALERT
+0x68115300	FUN_68115300	%d %s  |  %ld 
+0x681153d0	FUN_681153d0	DEBUG WORK14 (WAVE VIEW) | 4, 10, 120, 40, VIEW
+0x68115548	FUN_68115548	XITEM_YFADE_RECT(%d, %d, %d, %d, 80, 20) | XITEM_DUP_STR(2, 2, "%s", S, %d, %d) | XITEM_HLINE(%d, %d, %d, %d) | XITEM_YFADE_RECT(0,465,799,479,100,130)
+0x68115648	FUN_68115648	DEBUG WORK14 (WAVE VIEW) | 4, 10, 250, 72, VIEW |  Fo
+0x681157e8	FUN_681157e8	XITEM_YFADE_RECT(%d, %d, %d, %d, 80, 20) | XITEM_DUP_STR(2, 2, "%s", S, %d, %d) | XITEM_HLINE(%d, %d, %d, %d) | XITEM_YFADE_RECT(0,465,799,479,100,130)
+0x681158e8	FUN_681158e8	Select PAD
+0x68115de0	FUN_68115de0	Select Pattern | Press Pad to START | XITEM_STATIC_STR(%d,%d, "%s", %d, %d, %d, %d)
+0x68115fa8	FUN_68115fa8	Select PAD
+0x68116130	FUN_68116130	Preselect Ptn:%s-%d
+0x681163a0	FUN_681163a0	XITEM_TIME_REMAIN(%d, %d, %d, %d, %d, %d, %d, %d, "%s") | %d %d %d %d %d
+0x68116658	FUN_68116658	END Snap OFF | END Snap ON | Select PAD
+0x68117098	FUN_68117098	MULTIPAD | Select a PATTERN
+0x68117250	FUN_68117250	SAMPLE | %d, %d, %d, %d, "%s", %d | 6!-" | EXPORT SAMPLE/PROJ./MULTIPAD
+0x68117370	FUN_68117370	PLEASE SELECT | 0h  | EXPORT SAMPLE/PROJ./MULTIPAD
+0x681174e8	export_status_labels	Export PROJ:%02d | Export SMPL:%02d | Export MULTIPAD:%02d
+0x68117770	FUN_68117770	MULTIPAD ERROR | Completed! | Unsupported FILE
+0x681178e8	FUN_681178e8	A:/
+0x68117ae0	FUN_68117ae0	Forbidden:
+0x68117cf8	FUN_68117cf8	IMPORT SAMPLE / PROJECT | SAMPLE | %d, %d, %d, %d, "%s", %d | 8h  | %d, %d, %d, %d, %d, %d, %d | XITEM_IMPORT_DEST(%d, %d, %d, %d, %d, %d)
+0x68117f50	import_project_label	Import PROJ:%02d | A:/
+0x68118108	FUN_68118108	A:/EXPORT/PROJECT | EXPORT Folder | A:/ROLAND | ROLAND Folder | %d, %d, %d, %d, %d, %d, %d | A:/IMPORT | XITEM_IMPORT_DEST(%d, %d, %d, %d, %d, %d) | IMPORT Folder
+0x68118560	FUN_68118560	A:/IMPORT | A:/
+0x681185d8	FUN_681185d8	Please wait, | Prj:%.02ld
+0x68118790	FUN_68118790	FILE Error | Unsupported FILE
+0x68118820	FUN_68118820	SD : Prj:%.02ld | Please, select | %d, %d, %d, %d, %d, %d, %d | Ovwrit to Current  | Select Dest. PAD | Please wait, | Prj:%.02ld | A:/IMPORT | XITEM_IMPORT_DEST(%d, %d, %d, %d, %d, %d) | Overwrite to %02ld.
+0x68119008	FUN_68119008	Score %08ld   High Score %08ld | Score %08ld    High Score %08ld
+0x68119b98	FUN_68119b98	OnRxReqCmdCopyFromClipBoard
+0x68119be0	FUN_68119be0	OnRxReqCmdMoveFromClipBoard
+0x6811ae20	FUN_6811ae20	A:/IMPORT/%s | IMPORT:%s
+0x6811af38	FUN_6811af38	IMPORT:%s
+0x6811b108	FUN_6811b108	G:/xpage/work1/pages/NANKIN_LOCK
+0x6811b228	FUN_6811b228	DJ MODE | COPY PAD | %s:%d | TOT SELECTED PADS | EXCHANGE PAD | COPY BANK PAD | (PAD will be overwritten) | %s %s | DELETE BANK | SKIP BACK SAMPLING | LOOPER | SERATO DJ | %s%s%s | Select Pad To Save | %s %02d | COPY PROJECT - CURR: | SELECT PROJECT - CURR: | --%s-- | %s%s-CURR:%02d%s | SEL. PROJECT | %s%s--
+0x6811c068	FUN_6811c068	EXT %d | EXT  %d | BPM  %.1f
+0x6811c3a8	FUN_6811c3a8	%s:
+0x6811cc70	FUN_6811cc70	SRX01 | images/bank/srx1.bmp | SRX02 | images/bank/srx2.bmp | SRX03 | images/bank/srx3.bmp | SRX04 | images/bank/srx4.bmp | SRX05 | images/bank/srx5.bmp | SRX06 | GM2 | images/bank/srx6.bmp | SRX07 | images/bank/srx7.bmp | SRX08 | images/bank/srx8.bmp | SRX09 | images/bank/srx9.bmp | SRX10 | images/bank/srx10.bmp | SRX11 | images/bank/srx11.bmp | SRX12 | images/bank/srx12.bmp | ExSN1 | images/bank/exp_sn1.bmp | ExSN2 | images/bank/exp_sn2.bmp | ExSN3 | images/bank/exp_sn3.bmp | ExSN4 | images/bank/exp_sn4.bmp | ExSN5 | images/bank/exp_sn5.bmp | ExSN6 | images/bank/exp_sn6.bmp | ExPCM | images/bank/tts2.bmp | images/bank/gm2.bmp
+0x6811e610	FUN_6811e610	ERP CHECK | [ENTER]: Power Off | Shutdown...
+0x6811e840	FUN_6811e840	JACK MUTE=%s | Pressing[ENTER]: On | Press [>]: NEXT | MstVol=%3d,SP=%s
+0x681210f0	FUN_681210f0	FURU WORK1 | XITEM_IMAGE(0, 12, "G:/xpage/work1/tdrf1/type/live_set1") | XITEM_ANIME(0,-5, "G:/xpage/work1/anime/anime_dog_4", 100) | XITEM_ANIME(74, 42, "G:/xpage/work1/anime/anime_button_ok_16", 50) | XITEM_ANIME(95, 10, "G:/xpage/work1/anime/anime_watch_12", 50) | XITEM_ANIME(2, 10, "G:/xpage/work1/anime/anime_watch_s_12", 50)
+0x68121370	FUN_68121370	FURU WORK2 | G:/xpage/work1/pages/page_furu_work2.txt
+0x68121570	FUN_68121570	FURU WORK3
+0x68121770	FUN_68121770	FURU Work4 | SYSTEM | %d, %d, %d, %d, "%s", %d
+0x68121860	FUN_68121860	Select %d
+0x68121ce8	FUN_68121ce8	G:/xpage/work1/pages/bg_3row_m2_a
+0x68122010	FUN_68122010	Please reset RATE | Preview |    Overdub | Please, select
+0x68124950	FUN_68124950	CHROM | %s:%d
+0x68124f68	FUN_68124f68	PLAY-PTN %s%d | WAIT NOTE...-PTN %s%d | GRID | REC ERASE-PTN %s%d | SHFL | STAND BY-PTN %s%d | METRO | STOP-PTN %s%d |  F_ | PAUSE-PTN %s%d | %s %s
+0x681255b0	FUN_681255b0	FGP3: %s%s%s%s
+0x681262e0	FUN_681262e0	Please reset RATE | RECORDING |    Overdub | REHEARSAL
+0x681269c8	FUN_681269c8	ALIGN_MID | Auto Mark Detect | XITEM_DUP_STR(%d, %d, "%s", %d, %d, %d, "%s", %d) |  F\ |  `A
+0x68126b98	FUN_68126b98	%s: %s
+0x68126cd0	FUN_68126cd0	%s-%d  | Koala
+0x68127428	FUN_68127428	%d%%
+0x68127528	FUN_68127528	%d.%d | REC MEAS | G:/xpage/work1/pages/WAIT | PTN:%s-%d
+0x681278b8	FUN_681278b8	\|/- | Processing... | %s %c
+0x68127a88	FUN_68127a88	TS:%s | %s%s
+0x68129b28	FUN_68129b28	PSD    : %s | BATTERY: %s | USB    : %s
+0x68129e28	FUN_68129e28	SinLv=%3d, Hz=%4d | Press [>]: NEXT | Osc=%s | MstVol=%3d, Gain=%d
+0x6812a0f0	FUN_6812a0f0	Please turn and | connect USB.
+0x6812e530	FUN_6812e530	IMPORT/EXPORT MENU | IMPORT from SD-CARD | %d, %d, %d, %d, "%s", %d
+0x6812e620	FUN_6812e620	Format | SD Card | A:/
+0x6812e6f0	FUN_6812e6f0	A:/ | IMPORT from SD-CARD | %d, %d, %d, %d, "%s", %d
+0x6812e890	FUN_6812e890	%d.1
+0x6812f320	FUN_6812f320	G:/xpage/work1/pages/bg_3row_m2_a
+0x6812f510	FUN_6812f510	Please SELECT PAD
+0x6812ff30	FUN_6812ff30	Exceed Max Length | DUPLICATE | %d, %d, %d, %d, "%s", %d
+0x681300e0	FUN_681300e0	Ptn:%s-%d | Meas:%d | Select a Pattern | DELETE PAD FROM LOOP | EXT %d | EXT  %d | BPM  %.1f | LOOP START | LENGTH
+0x68130cd0	FUN_68130cd0	G:/xpage/work1/pages/bg_3row_m2_a
+0x68130f10	FUN_68130f10	d1(F"F
+0x68131528	FUN_68131528	%s-%d | MODE : %s | QTZ:
+0x681316e8	FUN_681316e8	[C2] | Auto Mark Mode | [C3] | Param
+0x68131be8	FUN_68131be8	BUS %d | OFF | BUS 3-4
+0x68131fe0	FUN_68131fe0	SHIFT:OTHER | Ptn:%s%d | BAR:%d/%d | %s:%s | %s-%d : HOLD STEP | %s-%d : TRIG | EXT SRC:HOLD STEP
+0x68132428	FUN_68132428	CH%d
+0x68132620	FUN_68132620	EMPTY
+0x681329e8	FUN_681329e8	%s - %d | BPM:%s
+0x68132f28	FUN_68132f28	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!#$%&'()+-.=@[]^_`{} 
+0x68133010	FUN_68133010	ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;<=>?@[\]^_`{|} 
+0x68133580	FUN_68133580	STEP%2d/%d | DELETE | INSERT | LOWER | UPPER
+0x681339a0	FUN_681339a0	%s(%dx) | ENC:ZOOM
+0x68133ad8	FUN_68133ad8	CH%d LVL
+0x68133c18	FUN_68133c18	%d%%
+0x68133e90	FUN_68133e90	BUS %d
+0x68133fc8	FUN_68133fc8	C2:MARK | [PAD] to Assign MARK | %s%s | [MARK]:Auto Assign from BANK: | [MARK]:Auto Assign from  | %s%s:%d | MARK %d/%d | %s-%d
+0x68134500	FUN_68134500	-%d.%d
+0x68134610	FUN_68134610	%d.%d
+0x68134758	FUN_68134758	-%d.%d
+0x68134d10	FUN_68134d10	PAD:Clear single STEP | A/F:Clear EXTSRC from STEPs | A/F:Clear %s-%d from STEPs | B/G:Clear ALL PAD STEPs
+0x68135578	FUN_68135578	B:/roland/sp-404mkii/project_%02d/PICTURE/startup_1.bmp
+0x68135df0	FUN_68135df0	%d.%d | REC MEAS | G:/xpage/work1/pages/WAIT | PTN:%s-%d
+0x68136150	FUN_68136150	UNDO:%d/%d
+0x68136508	FUN_68136508	+%.2f | %.1f%% | +%.02f | +%d
+0x68137bc8	FUN_68137bc8	Disconnect USB
+0x68137f08	FUN_68137f08	XADP-SENS: %s
+0x68138250	FUN_68138250	MODEL:%s | [%s] | SP-404mkII | Unknown
+0x68138490	FUN_68138490	0900900900900900900ZZ0Z00Z0090090090090
+0x68138798	FUN_68138798	-%d.%d | COUNTIN
+0x68138a40	FUN_68138a40	BAR:%d/%d | %s: %d  %s | STEP | %s-%d
+0x68138c48	FUN_68138c48	%s-%d
+0x68138d88	FUN_68138d88	%s%s | [%s]
+0x681391f8	FUN_681391f8	LEVEL:%s | EXT %3d | BPM %3ld | %s%2d
+0x68139870	FUN_68139870	%s(%dx) | ENC:ZOOM
+0x68139a78	FUN_68139a78	G:/xpage/work1/pages/waveedit2 | 0, 9, 128, 43,WAVE_EDIT_BACKSAMPLING, %d
+0x68139e70	FUN_68139e70	Zero-Cross SNAP
+0x6813a788	FUN_6813a788	%d, %d, %d, %d, %d, %d | TRUNCATE | %d, %d, %d, %d, "%s", %d
+0x6813ae28	FUN_6813ae28	You're Great Digger! | SCORE %04d
+0x6813b138	FUN_6813b138	G:/xpage/work1/pages/sp_series_02.bmp | G:/xpage/work1/pages/sp_series_03.bmp | G:/xpage/work1/pages/sp_series_04.bmp | B:/roland/sp-404mkii/project_%02d/PICTURE/screen_saver_%d.bmp | G:/xpage/work1/pages/sp_series_01.bmp | G:/xpage/work1/pages/circus_man.bmp | G:/xpage/work1/pages/circus_man_2.bmp | G:/xpage/work1/pages/circus_man_3.bmp | G:/xpage/work1/pages/circus_man_4.bmp | G:/xpage/work1/pages/fu_sen.bmp | G:/xpage/work1/pages/fu_sen_1.bmp
+0x6813b3e0	FUN_6813b3e0	BACKGROUND NORMALIZE SMPL %d : err%d | BACKGROUND EMPHASIS SMPL %d : err%d | 4 !
+0x6813be10	FUN_6813be10	%s-%d | %d%%
+0x6813cd20	FUN_6813cd20	UNDO:%d/%d
+0x6813ce40	FUN_6813ce40	%.08ld | press PAD to insert | %.08d | %s %s | INSERT
+0x6813d340	FUN_6813d340	LEVEL:%s | G:/xpage/work1/pages/WAIT | EXT %3d | BPM %3ld | %s%2d
+0x6813d880	FUN_6813d880	-%d.%d
+0x6813dc78	FUN_6813dc78	DOWN | BATTERY  : %4d
+0x6813ddf8	FUN_6813ddf8	LEVEL:%s | G:/xpage/work1/pages/WAIT | EXT %3d | BPM %3d | %s%2d
+0x6813e590	FUN_6813e590	press PAD to insert
+0x68140748	FUN_68140748	%.2d-%s
+0x681422e8	chop_exe	CChop::ExeChop out
+0x68142cd8	FUN_68142cd8	A:/SP404MKII_APP0.bin | A:/TD003_ROM.bin
+0x68143b18	FUN_68143b18	/SP404REMOTE//
+0x68144638	FUN_68144638	Backing Sample | B:/_BackSamplingRec.bin
+0x68147058	FUN_68147058	A:/FACTORY*.SVD | B:/FCTRY | A:/ | b:/FCTRY/FACTORY.svd
+0x68147300	FUN_68147300	B:/FCTRY | A:/ | B:/FCTRY/FACTORY.SVD
+0x681492b0	FUN_681492b0	PAD MUTE MODE
+0x681493c8	FUN_681493c8	%d %d %d %d %d
+0x68149a50	FUN_68149a50	A:/LIBRARY
+0x68153f88	FUN_68153f88	%s-%s
+0x68155210	FUN_68155210	%s-%s
+0x68158920	FUN_68158920	B:/_emphasis.bin
+0x68159b18	FUN_68159b18	STORAGE AVAILABLE | B:/ |  %dMB
+0x6815aad8	FUN_6815aad8	%3d
+0x6815c2d8	FUN_6815c2d8	"L$ | XXXX/XX/XX XX:XX:XX | 0.00
+0x6815c670	FUN_6815c670	0.00 | XXXX/XX/XX XX:XX:XX
+0x6815fa80	FUN_6815fa80	Pure virtual function called!
+0x68162f08	FUN_68162f08	field | field.c
+0x68163000	FUN_68163000	file | file.c
+0x68163038	FUN_68163038	frame | frame.c
+0x68163090	FUN_68163090	frame && frame->refcount > 0 | frame.c
+0x681630d8	FUN_681630d8	bytes == 4 || bytes == 5 | parse.c
+0x68163168	FUN_68163168	bytes >= 1 && bytes <= 4 | parse.c
+0x681631d8	FUN_681631d8	tag | tag.c
+0x68163238	FUN_68163238	tag && tag->refcount > 0 | tag.c
+0x68163278	FUN_68163278	data | tag.c
+0x68163f90	FUN_68163f90	UUU
+0x681649a0	mp3_layer3_decode	-bits_left <= MAD_BUFFER_GUARD * CHAR_BIT | layer3.c | V0#
+0x68167fe0	FUN_68167fe0	denom != 0 | timer.c
+0x68169728	thunk_FUN_67fe49d0	`tAX | BTo
+0x6816dfc2	FUN_6816dfc2	A:/ROLAND/saw512smpl.wav | |s!
+0x68178002	FUN_68178002	%(&$
+0x681867a0	FUN_681867a0	 $(,/24557;@FLOPONMNRV[_chmrvxwuqnlmprsrnid`[VQKE?:61*
+0x68187598	FUN_68187598	 %,4=EKORTWZ^`a`^]]_cgknprtx{}|xrlgdb_\XSOLJIHFB=83/*# |  &-5>FMQTWZ]accba_`bfjnprsux{}|xslgda^[VRNKIIHFB=83/*#
+0x6818847c	FUN_6818847c	"&*.27;?CGKNRVZ]adgjmpsuwyz|}~~~~}|{ywtqnjfa\WQKD=6/( 
+0x681886fe	FUN_681886fe	"&*.27;?CFJNRVZ]`dgjmpruwyz|}~~~~}|{ywurnjfa\WQKD=6/(  | "&*.26;?CFJNRVZ]`dgjmpruwyz|}~~~~}|{ywurnjfa\WQKD=6/(  | "&*.26;?CFJNRVZ]`cgjmprtwyz|}~~~~}|{ywurnjfa\WQKD=6/(  | "%(+05:>ADGKPTX[]adhlnqsuwz{|}~~~~}|zxvspkgb^YTME>60)" | "%(+/5:>ADGKPTX[]`dhlnpruwy{|}~~~~}|zyvtpkgb^YTME>60)" | "%(+/4:>ACGKPTX[]`dhlnpruwy{|}~~~~}|zyvtpkgb^ZTMF>60*" | "%(+/4:>ACFKOTX[]`dhlnpruwy{|}~~~~}|zywtpkgb^ZTMF>60*" | "%(+/49>ACFJOTXZ]`dhlnprtwy{|}~~~~}|zywtplgb^ZTMF>60*" | "%'+/49>ACFJOTXZ]`dhknprtwy{|}~~~~}|zywtplgb^ZTMF>70*" | "%'+/49>ACFJOTXZ]`dhknprtwy{|}~~~~}|zywtplgc^ZTNF>70*" | "%'*/49=@CFJOTXZ]`dhknprtwy{|}~~~~}|zywtplgc^ZUNF>70*" | "%'*/49=@CFJOTWZ\_chknprtwy{|}~~~~}|zywtplgc_ZUNF>70*#
+0x6818f368	FUN_6818f368	!(/7>ELRY`flrx~c
+0x68192258	FUN_68192258	"%&''''''&%"
+0x68198168	FUN_68198168	@@@@@
+0x681aa10c	FUN_681aa10c	$IIIIIImImmmmm | T**D | u:$ | -=$ | )K$ |  @$ | MK$ | m.$ | I$$ | <K$ | ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!"#$%&'()*+,-./:;<=>?@[\]^_`{|}  | PHONES OUT | Attention! | All PADs | Pattern Chain | Current Sample | Initialize Points. | Current Data | Delete Pattern | Delete Bank | Crop Pattern | Copy Pattern | Overwrite Pattern | Exchange Pattern | Move Pattern | PAD Copy | PAD Exists, | PAD Exchange | PROJECT Delete | PROJECT Copy | Format  | FIXED VELOCITY | MAX PAD NUMBER | Cannot Add. | Expansion | Install | Install KEY | Incorrect | Import | Import Tone | Invalid File
+0x681c1a0c	FUN_681c1a0c	013 | ^z$
+0x681c3974	FUN_681c3974	Cxz?I | o4h | '$_?w | @rp
+0x681c4000	FUN_681c4000	RXo | rO5 | 2#c?
+0x681c465a	FUN_681c465a	gxd?]3\ | .C`?yq$
+0x681c4890	FUN_681c4890	0[U | ]3V | 6kU | QeV | 5aD?P
+0x681c5248	FUN_681c5248	dum | 73-27
+0x681cfef0	FUN_681cfef0	3N$ | JM$ | PAD4        BLUE | PAD13       GREEN | PAD9        RED
+0x681d37dc	FUN_681d37dc	SBMP
+0x681d5220	FUN_681d5220	SBMP | /./@/R/d/v/
+0x681d5bc4	FUN_681d5bc4	G#3
+0x681d6e4c	FUN_681d6e4c	NK$ | A;$ | c8$ |  K$ | uK$ | U6$ | w'$ | j<$ | J'$ | <,$ | P1$ | n*$ | gA$ | B?$ | &2$ | ?'$ | s<$ | S?$ | !G$ | PF$ | =$$ | XJ$ | jC$ | 2J$ | gG$ | CG$ | 9"$ | rH$ | ^I$ | `F$ | 30.4 | 620 | AUDIO TEST | 1258 | 1163 | 707 | SW1/LED2 | USB REVERSE | 1075 | 726 | 223 | 1679 | 41.7 | 89.1 | 1133 | 80.2 | 82.4 | 57.1 | 2691 | 55.6 | 5462 | 3591 | 74.2 | 5049 | 3068 | 1724 | 3498 | 34.7 | 102 | 76.1 | 4667 | 3150 | 7288 | 60.1 | 4918 | -15 | -24 | 0.33 | THRU | -48 | Root | CHROMA
+0x681f32b0	FUN_681f32b0	z.#
+0x681fa0f4	FUN_681fa0f4	=70
+0x681fa870	FUN_681fa870	Y!~
+0x681fb12c	FUN_681fb12c	"Og
+0x681fb438	FUN_681fb438	~Q5 | fWq | jq}
+0x681fb9d8	FUN_681fb9d8	4SO
+0x681fc30c	FUN_681fc30c	djt
+0x681fc56c	FUN_681fc56c	4N(
+0x681fd060	FUN_681fd060	6Lv | AYk
+0x681fd9d0	FUN_681fd9d0	9 ; | .y}
+0x681fe398	FUN_681fe398	eDY | 6a` | 4y2 | -@k
+0x681ff02c	FUN_681ff02c	.iM | 2<* | WIQ | qzs
+0x681ff9dc	FUN_681ff9dc	xP. | ($7
+0x681ffdc8	FUN_681ffdc8	<%8 | t 3 | o.?
+0x681ffe90	FUN_681ffe90	/+e
+0x6820015c	FUN_6820015c	/+e
+0x68200cb4	FUN_68200cb4	xk$ | A:/EXPORT/PROJECT | /////END //SAVE PROJECT PARAMS WITH ERROR 2 | CopyPadBank SrcPrj:%d SrcPadMin:%d SrcPadMax:%d>> DstPrj:%d DstPadMin:%d | %s-%s | &amp; | %s/QSPI.bin | FUNC2 | CTRL4 | MARK | Import Tone | BANK Delete | -%02d:%02d | Exporting Sample | FIND_STR | Pad LED Mode | Sub Pad Mode | MIDI Sync Out | Note offset | SEQ Note Out | startup_1.bmp | PAGES/SAMPLING2.IMG | PAGES/IMAGETAB1_5.IMG | PAGES/PRODUCT_LOGO_FULL.IMG | PAGES/TRI_L.IMG | PAGES/NANKIN_LOCK.IMG | XITEM_PADSET | XITEM_VLINE | XITEM_HLINE | XPRM_FIND_CURSOR | XPRM_VALUE_FONT | XITEM_FRAME_RECT | XPRM_WATCH_SCRIPT | INVALID | PAD MUTE MODE |  cannot set CUR PAD |          ON | MOTION REC | REMAIN: Samples to copy | XITEM_CROSSFADE_MIXER_SLIDER(%d, %d, %d, %d, %d, %d, %d, %d, %d, "%s", "%s") | %d.1 | EXPORT to SD-CARD | >%s | ABCDEFGHIJKLMNOPQRSTUVWXYZ | Debug EZHMI | PATCH_PLAY_BANK_NUMBER | EFX_SW | LOW CUT F | MIC LEVEL | HI FREQ | FORMANT | LOW FREQ | Bus4Mute | Deck2Cue | Phones_SplitSw | (1) | JX-1 2 | -17.23 | BG 1 | SINGLE | MONO | 2TAP | SPN RS | HIGH | SQR | COMP | LPF | HSV | METAL | MATCH | MSI+II | [iso_level] | 5thDn | G min | Test Done. | PAD7        GREEN | PAD9        GREEN | FCTRY DATA : NONE |  MIDIHandleEventSerato STUDIO_CHANNEL number:%d value:%d | /////FINALIZER 05///// | B:/ROLAND/SP-404MKII | Select Pad To Save
+0x6820d4ca	FUN_6820d4ca	ABq
+0x682119be	FUN_682119be	t'\
+0x68211ff8	FUN_68211ff8	j 8
+0x682121e0	FUN_682121e0	3OP | p-4
+0x68214bc8	FUN_68214bc8	nW|
+0x68215a3e	FUN_68215a3e	txk | [,:
+0x6821668e	FUN_6821668e	gYB | |]#
+0x6821786e	FUN_6821786e	#o 
+0x68218568	FUN_68218568	^c}
+0x6821ab38	FUN_6821ab38	PV@
+0x6821f7c6	FUN_6821f7c6	Zm#
+0x68220176	FUN_68220176	~sq
+0x6822060e	FUN_6822060e	i+ 
+0x68220cd2	FUN_68220cd2	Yy? | *x,
+0x68221758	FUN_68221758	t'\ | Ou7
+0x68221e5e	FUN_68221e5e	)YA
+0x68222346	FUN_68222346	hNg
+0x68223d28	FUN_68223d28	DlU,
+0x68224f52	FUN_68224f52	rY(
+0x68225968	FUN_68225968	Y7W
+0x68226ad2	FUN_68226ad2	tu" | 3OP
+0x68227fca	FUN_68227fca	L+V6LB\MGX | `&(1(;eDtL^S|X
+0x6822957c	FUN_6822957c	VIZ

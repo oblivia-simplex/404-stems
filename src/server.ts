@@ -6,10 +6,11 @@ import * as path from "path";
 import { execFile } from "child_process";
 import { fileURLToPath } from "url";
 import { AddressInfo } from "net";
-import { findProjects, loadProject, Project } from "./sp404/project.js";
+import { findProjects, loadProject, sampleFile, Project } from "./sp404/project.js";
 import { bankTempo } from "./sp404/padconf.js";
 import { renderStems, renderPad, RenderOptions, StereoBuffer, StemRender, OUTPUT_RATE, TailMode, ContinuationMode } from "./sp404/render.js";
 import { encodeWav, encodeWav16, BitDepth, BIT_DEPTHS, DEVICE_BIT_DEPTH } from "./sp404/wav.js";
+import { smpToWav, padToWav, sampleWavName } from "./sp404/sample.js";
 import { planRefactor, executeRefactor } from "./sp404/refactor.js";
 import { DeviceLink, DeviceOpener } from "./sp404/remote/session.js";
 
@@ -74,6 +75,31 @@ function previewWav(buf: StereoBuffer): Buffer {
 
 function safeName(s: string): string {
   return s.replace(/[\/\\:*?"<>|]/g, "_").trim() || "untitled";
+}
+
+interface SampleRequest {
+  pad: number;
+  settings?: boolean; // true: as the pad plays it; otherwise the audio as stored
+  bitDepth?: number;
+  outDir?: string;
+}
+
+function bitDepth(v: number | undefined): BitDepth {
+  const bits = (v ?? DEVICE_BIT_DEPTH) as BitDepth;
+  if (!BIT_DEPTHS.includes(bits)) throw new Error(`unsupported bit depth ${v}`);
+  return bits;
+}
+
+// Writes one pad's sample to <out>/<project>/Samples/ and returns the file's path.
+function writeSample(project: Project, r: SampleRequest, out: string): string {
+  if (!(Number.isInteger(r.pad) && project.hasSample[r.pad])) throw new Error("That pad has no sample.");
+  const bits = bitDepth(r.bitDepth);
+  const wav = r.settings ? padToWav(project, r.pad, bits) : smpToWav(fs.readFileSync(sampleFile(project.dir, r.pad)), bits);
+  const dest = path.join(out, safeName(project.conf.projectName || path.basename(project.dir)), "Samples");
+  fs.mkdirSync(dest, { recursive: true });
+  const file = path.join(dest, sampleWavName(project.conf.pads[r.pad], !!r.settings));
+  fs.writeFileSync(file, wav);
+  return file;
 }
 
 function projectSummary(p: Project) {
@@ -166,8 +192,7 @@ export function startServer(opts: ServerOptions): Promise<RunningServer> {
         }
         case "/api/export": {
           const r = await readJson<RenderRequest & { outDir: string; label: string; includeMix: boolean; bitDepth?: number }>(req);
-          const bits = (r.bitDepth ?? DEVICE_BIT_DEPTH) as BitDepth;
-          if (!BIT_DEPTHS.includes(bits)) throw new Error(`unsupported bit depth ${r.bitDepth}`);
+          const bits = bitDepth(r.bitDepth);
           const project = getProject(r.dir);
           const result = render(r);
           const dest = path.join(path.resolve(r.outDir || outDir), safeName(project.conf.projectName || path.basename(r.dir)), safeName(r.label));
@@ -184,6 +209,10 @@ export function startServer(opts: ServerOptions): Promise<RunningServer> {
             written.push(f);
           }
           return json(res, { dest, written });
+        }
+        case "/api/sample/export": {
+          const r = await readJson<SampleRequest & { dir: string }>(req);
+          return json(res, { file: writeSample(getProject(r.dir), r, path.resolve(r.outDir || outDir)) });
         }
         case "/api/refactor/plan": {
           const r = await readJson<{ dir: string; sequence: number[]; groups: Record<string, number[]> }>(req);
@@ -204,6 +233,23 @@ export function startServer(opts: ServerOptions): Promise<RunningServer> {
           const r = await readJson<{ slot: number; dest?: string }>(req);
           if (!(r.slot >= 1 && r.slot <= 16)) return json(res, { error: "Choose a project slot from 1 to 16." }, 400);
           return json(res, device.start(r.slot, path.resolve(r.dest || deviceDir)));
+        }
+        case "/api/device/pads": {
+          const pads = await device.pads(Number(q.get("slot")));
+          return json(res, pads ? { connected: true, pads } : { connected: false });
+        }
+        case "/api/device/sample": {
+          // One pad's sample straight off the unit: fetched with its PADCONF.BIN into a temporary project folder.
+          const r = await readJson<SampleRequest & { slot: number }>(req);
+          if (!(r.slot >= 1 && r.slot <= 16)) return json(res, { error: "Choose a project slot from 1 to 16." }, 400);
+          if (!(Number.isInteger(r.pad) && r.pad >= 0 && r.pad < 160)) return json(res, { error: "Choose a pad from A1 to J16." }, 400);
+          const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sp404-sample-"));
+          try {
+            if (!(await device.pad(r.slot, r.pad, tmp))) return json(res, { error: "No SP-404MKII found. Connect it with a USB cable and turn it on." }, 503);
+            return json(res, { file: writeSample(loadProject(tmp), r, path.resolve(r.outDir || outDir)) });
+          } finally {
+            fs.rmSync(tmp, { recursive: true, force: true });
+          }
         }
         case "/api/device/job": {
           const job = device.status(Number(q.get("id")));

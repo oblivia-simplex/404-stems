@@ -63,7 +63,17 @@ export function padLabel(index: number): string {
 }
 
 export function readPadConf(file: string): PadConf {
-  const buf = fs.readFileSync(file);
+  return parsePadConf(fs.readFileSync(file), file);
+}
+
+// "A1".."J16" -> 0..159 (case doesn't matter); undefined for anything else.
+export function padIndex(label: string): number | undefined {
+  const m = /^([A-J])(\d{1,2})$/i.exec(label.trim());
+  const n = m ? Number(m[2]) : 0;
+  return m && n >= 1 && n <= 16 ? BANKS.indexOf(m[1].toUpperCase()) * 16 + n - 1 : undefined;
+}
+
+export function parsePadConf(buf: Buffer, file = "PADCONF.BIN"): PadConf {
   if (buf.toString("latin1", 0, 4) !== "RFPD") throw new Error(`${file}: not a PADCONF file`);
   const projectName = buf.toString("latin1", 0x80, 0xa0).replace(/\0.*$/s, "").trim();
   // Header word 0x10: low 16 bits = project tempo ×100; bit 16 set = use it for every pattern.

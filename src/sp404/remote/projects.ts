@@ -3,6 +3,8 @@ import * as fs from "fs";
 import * as path from "path";
 import { Sp404Device, DeviceTimeoutError } from "./device.js";
 import { PROJECT_SLOTS, projectDir } from "./protocol.js";
+import { parsePadConf } from "../padconf.js";
+import { padOfSmpFile } from "../sample.js";
 
 const NAME_AT = 0x80;
 const NAME_END = 0xa0;
@@ -114,4 +116,31 @@ export async function downloadProject(
     throw err;
   }
   return dest;
+}
+
+export interface DevicePad {
+  index: number; // 0..159
+  label: string; // e.g. "E4"
+  name: string;
+}
+
+const smpRel = (pad: number) => `SMPL/BANK${Math.floor(pad / 16) + 1}-${String((pad % 16) + 1).padStart(2, "0")}.SMP`;
+
+/** The pads that have a sample in a project on the unit, named from its PADCONF.BIN. */
+export async function listPads(dev: Sp404Device, slot: number): Promise<DevicePad[]> {
+  const conf = parsePadConf(await dev.readFile(`${projectDir(slot)}/PADCONF.BIN`));
+  const pads = (await dev.list(`${projectDir(slot)}/SMPL`)).map((e) => padOfSmpFile(e.name)).filter((p) => p !== undefined);
+  return pads.sort((a, b) => a - b).map((i) => ({ index: i, label: conf.pads[i].label, name: conf.pads[i].name }));
+}
+
+/**
+ * Copy one pad's sample into `dest`, along with the PADCONF.BIN that holds its settings, laid out like a
+ * project folder so it loads like one.
+ */
+export async function downloadPad(dev: Sp404Device, slot: number, pad: number, dest: string, onProgress?: (bytes: number, total: number) => void): Promise<void> {
+  const conf = await dev.readFile(`${projectDir(slot)}/PADCONF.BIN`);
+  const smp = await dev.readFile(`${projectDir(slot)}/${smpRel(pad)}`, onProgress);
+  fs.mkdirSync(path.join(dest, "SMPL"), { recursive: true });
+  fs.writeFileSync(path.join(dest, "PADCONF.BIN"), conf);
+  fs.writeFileSync(path.join(dest, ...smpRel(pad).split("/")), smp);
 }

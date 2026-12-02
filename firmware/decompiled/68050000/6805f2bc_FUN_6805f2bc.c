@@ -1,0 +1,16 @@
+// FUN_6805f2bc @ 0x6805f2bc (40 bytes)
+
+undefined4 FUN_6805f2bc(int param_1,undefined4 param_2,uint param_3)
+
+{
+  uint uVar1;
+  undefined4 uVar2;
+  
+  uVar1 = FUN_6805dd00();
+  if (uVar1 <= param_3) {
+    return 9;
+  }
+  uVar2 = FUN_6805ee2c(param_1,param_1 + 0x84,param_2,param_3,1);
+  return uVar2;
+}
+

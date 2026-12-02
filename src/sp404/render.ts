@@ -47,7 +47,7 @@ interface Voice {
   start: number; // output frame
   stop: number; // output frame at which the voice is cut (Infinity = play out)
   gain: number;
-  note: number;
+  pitch: number; // semitones: the hit's stored note if it has one, otherwise the pad's PITCH
   bpm: number; // tempo the voice plays at, for BPM-synced pads
 }
 
@@ -98,7 +98,7 @@ function voiceSource(project: Project, p: PadParams, voice: Voice): Source | nul
   const end = Math.min(Math.max(byteOffsetToFrame(p.end, s.channels), start), total);
   const loopStart = Math.min(Math.max(byteOffsetToFrame(p.loopStart, s.channels), start), end);
   if (end - start <= 1) return null;
-  const pitchRatio = Math.pow(2, (p.pitch + voice.note + p.fine / 100) / 12);
+  const pitchRatio = Math.pow(2, (voice.pitch + p.fine / 100) / 12);
   const rateRatio = s.rate / OUTPUT_RATE;
   if (isVinyl(p)) {
     // VINYL: plain resampling, like a record, at 2^(pitch/12) × speed. Some saves keep the vinyl rate in SPEED
@@ -114,7 +114,7 @@ function voiceSource(project: Project, p: PadParams, voice: Voice): Source | nul
     return { left: s.left, right: s.right, start, end, loopStart, ratio: rateRatio, reverse: p.reverse, timeRate: 1 };
   }
   // Independent pitch and time: shift pitch keeping the length, then stretch the length by 1/speed.
-  const key = `${project.dir}|${p.index}|${speed.toFixed(6)}|${voice.note}`;
+  const key = `${project.dir}|${p.index}|${speed.toFixed(6)}|${voice.pitch}`;
   let src = stretchCache.get(key);
   if (!src) {
     const region = { left: s.left.slice(start, end), right: s.right.slice(start, end) };
@@ -264,7 +264,10 @@ export function renderStems(
         gated: p.gate,
         cut: p.gate ? "gate" : undefined,
         gain: padGain(project, e.pad) * (e.velocity / 127),
-        note: e.note,
+        // A stored note is the whole pitch: the pad's PITCH isn't added to it. Measured against a bounce from the unit
+        // (NO_TOMORROW chain 1): F9 (PITCH +3) played its notes 9..16 at -4..+3, F5 (PITCH +3) played a flagged 0x92
+        // at +5, and B2 (PITCH +12) played a flagged 0x8D unshifted; hits with no note stored followed PITCH.
+        pitch: e.pitched ? e.note : p.pitch,
         bpm: patternBpm(project, n, opts),
       });
     }
@@ -277,7 +280,7 @@ export function renderStems(
   const played = sequence.filter((n) => project.patterns.has(n));
   if (opts.tail === "wrap" && played.length && played[0] !== played[played.length - 1]) changes.push(seqFrames);
 
-  // A new hit on a pad cuts its previous voice at the same pitch (a different chromatic note keeps
+  // A new hit on a pad cuts its previous voice at the same pitch (a different note keeps
   // playing); a hit on another pad in the same mute group releases the voice it replaces.
   // A looping pad without gate toggles instead: a hit while its loop is playing just stops it.
   voices.sort((a, b) => a.start - b.start);
@@ -297,7 +300,7 @@ export function renderStems(
       lastByPad.delete(v.pad);
       continue;
     }
-    const pitchKey = `${v.pad}:${v.note}`;
+    const pitchKey = `${v.pad}:${v.pitch}`;
     const same = lastByPitch.get(pitchKey);
     if (same && same.stop > v.start) {
       same.stop = v.start;
@@ -386,7 +389,7 @@ export function renderPad(project: Project, pad: number): StereoBuffer {
   if (!project.hasSample[pad]) return stereo(0);
   const p = { ...project.conf.pads[pad], loop: false };
   // Synced pads preview at the tempo of their bank (or the project tempo, if that's in use).
-  const voice: Voice = { pad, start: 0, stop: Infinity, gain: padGain(project, pad), note: 0, bpm: bankTempo(project.conf, Math.floor(pad / 16)) };
+  const voice: Voice = { pad, start: 0, stop: Infinity, gain: padGain(project, pad), pitch: p.pitch, bpm: bankTempo(project.conf, Math.floor(pad / 16)) };
   const src = voiceSource(project, p, voice);
   if (!src) return stereo(0);
   const out = stereo(Math.ceil((src.end - src.start) / src.ratio) + 2);

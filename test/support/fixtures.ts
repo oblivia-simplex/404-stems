@@ -107,7 +107,8 @@ export interface NoteSpec {
   pad: number;
   velocity?: number;
   length?: number; // ticks
-  note?: number; // chromatic offset in semitones (0 = none)
+  note?: number; // stored pitch in semitones (0 or absent = no note stored, unless `flagged`)
+  flagged?: boolean; // set bit 7 of the note byte, as most hits from the unit have; note 0 is then stored as 0x8D
 }
 
 export const METER_CODES: Record<string, number> = { "4/4": 0, "3/4": 1, "5/4": 4 };
@@ -139,7 +140,7 @@ export function makePattern(notes: NoteSpec[], bars = 1, meter = "4/4", opts: { 
     if (n.note !== undefined && (n.note < -12 || n.note > 12)) throw new Error(`note ${n.note} can't be stored (-12..12)`);
     advance(n.tick);
     const len = n.length ?? 240;
-    records.push([0, 0x2f + (n.pad % 80), 0x40 | (n.pad >= 80 ? 1 : 0), n.note ? n.note + 13 : 0, n.velocity ?? 127, 0x40, len & 0xff, len >> 8]);
+    records.push([0, 0x2f + (n.pad % 80), 0x40 | (n.pad >= 80 ? 1 : 0), n.flagged ? 0x80 | ((n.note ?? 0) + 13) : n.note ? n.note + 13 : 0, n.velocity ?? 127, 0x40, len & 0xff, len >> 8]);
   }
   const [beats, unit] = meter.split("/").map(Number);
   const barTicks = (480 * 4 * beats) / unit;

@@ -1,0 +1,22 @@
+// FUN_6815e8e8 @ 0x6815e8e8 (70 bytes)
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_6815e8e8(undefined4 *param_1)
+
+{
+  int iVar1;
+  
+  *param_1 = 0x80225524;
+  param_1[0x680] = 0x80225540;
+  param_1[-0xe] = 0x802253b4;
+  param_1[0x68d] = 0x80225550;
+  post_cmd(0xe,1,0);
+  iVar1 = FUN_68092318(param_1 + -0xe);
+  if (_DAT_80245820 < 0) {
+    return;
+  }
+  thunk_EXT_FUN_00002008(_DAT_80245820,iVar1 + -4);
+  return;
+}
+
