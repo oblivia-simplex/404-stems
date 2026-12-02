@@ -5,7 +5,7 @@ import * as path from "path";
 import { startServer, RunningServer } from "../src/server.js";
 import { Sp404Device } from "../src/sp404/remote/device.js";
 import { FakeSp404 } from "./support/fakeSp404.js";
-import { tempDir, writeProject, dc } from "./support/fixtures.js";
+import { tempDir, writeProject, dc, W } from "./support/fixtures.js";
 
 const root = tempDir("sp404-sd-");
 const projectDir = writeProject(path.join(root, "EXPORT", "PROJECT", "P1_DEMO"), {
@@ -164,6 +164,30 @@ test("export rejects a bit depth it can't write", async () => {
   assert.match(r.body.error, /bit depth 8/);
 });
 
+test("sample export: a pad's audio as stored, or as the pad plays it", async () => {
+  const s = await start();
+  const dir = writeProject(tempDir(), { name: "SMPLS", samples: [{ pad: 67, left: dc(2000, 0.5), name: "Bounce", words: { [W.pitch]: 12, [W.volume]: 64 } }] });
+  const raw = (await call(s, "/api/sample/export", { dir, pad: 67 })).body;
+  assert.equal(raw.file, path.join(outDir, "SMPLS", "Samples", "E4 Bounce.wav"));
+  const wav = fs.readFileSync(raw.file);
+  assert.deepEqual([wav.readUInt16LE(22), wav.readUInt16LE(34), wav.length], [1, 16, 44 + 2000 * 2], "mono, 16-bit, every frame");
+  assert.equal(wav.readInt16LE(44), 16384);
+  const played = (await call(s, "/api/sample/export", { dir, pad: 67, settings: true, bitDepth: 24 })).body;
+  assert.equal(played.file, path.join(outDir, "SMPLS", "Samples", "E4 Bounce (pad settings).wav"));
+  const wav2 = fs.readFileSync(played.file);
+  assert.deepEqual([wav2.readUInt16LE(22), wav2.readUInt16LE(34)], [2, 24]);
+  assert.ok(Math.abs((wav2.length - 44) / 6 - 1000) <= 2, "an octave up is half as long");
+  assert.ok(Math.abs(wav2.readIntLE(44, 3) / 2 ** 23 - 0.5 * (64 / 127)) < 1e-4, "at the pad's volume");
+  const elsewhere = tempDir();
+  assert.equal((await call(s, "/api/sample/export", { dir, pad: 67, outDir: elsewhere })).body.file, path.join(elsewhere, "SMPLS", "Samples", "E4 Bounce.wav"));
+});
+
+test("sample export: empty pads and bad bit depths are refused", async () => {
+  const s = await start();
+  assert.match((await call(s, "/api/sample/export", { dir: projectDir, pad: 99 })).body.error, /no sample/);
+  assert.match((await call(s, "/api/sample/export", { dir: projectDir, pad: 0, bitDepth: 8 })).body.error, /bit depth/);
+});
+
 test("refactor plan and execution, next to the source project", async () => {
   const s = await start();
   const plan = (await call(s, "/api/refactor/plan", { dir: projectDir, sequence: [1, 2], groups: { kick: [0] } })).body;
@@ -219,6 +243,28 @@ test("device: copies to another folder when asked", async () => {
     job = (await call(s, `/api/device/job?id=${job.id}`)).body;
   }
   assert.equal(job.dest, path.join(elsewhere, "P7_ON THE UNIT"));
+});
+
+test("device: lists a project's pads and saves one as a WAV, straight from the unit", async () => {
+  const s = await start();
+  assert.deepEqual((await call(s, "/api/device/pads?slot=7")).body, { connected: true, pads: [{ index: 3, label: "A4", name: "" }] });
+  const out = tempDir();
+  const r = (await call(s, "/api/device/sample", { slot: 7, pad: 3, outDir: out })).body;
+  assert.equal(r.file, path.join(out, "ON THE UNIT", "Samples", "A4.wav"));
+  assert.equal(fs.readFileSync(r.file).length, 44 + 100 * 2);
+  const played = (await call(s, "/api/device/sample", { slot: 7, pad: 3, outDir: out, settings: true })).body;
+  assert.equal(played.file, path.join(out, "ON THE UNIT", "Samples", "A4 (pad settings).wav"));
+  assert.equal(fs.readFileSync(played.file).readUInt16LE(22), 2);
+  assert.equal((await call(s, "/api/device/sample", { slot: 0, pad: 3 })).status, 400);
+  assert.equal((await call(s, "/api/device/sample", { slot: 7, pad: 160 })).status, 400);
+  assert.match((await call(s, "/api/device/sample", { slot: 7, pad: 4, outDir: out })).body.error, /BANK1-05\.SMP/);
+  deviceConnected = false;
+  try {
+    assert.deepEqual((await call(s, "/api/device/pads?slot=7")).body, { connected: false });
+    assert.equal((await call(s, "/api/device/sample", { slot: 7, pad: 3 })).status, 503);
+  } finally {
+    deviceConnected = true;
+  }
 });
 
 test("device: bad slots and unknown jobs are rejected", async () => {

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import * as fs from "fs";
 import * as path from "path";
 import { Sp404Device, DeviceError } from "../src/sp404/remote/device.js";
-import { listProjects, listProjectFiles, downloadProject, localFolderName, projectNameFromHeader } from "../src/sp404/remote/projects.js";
+import { listProjects, listProjectFiles, downloadProject, listPads, downloadPad, localFolderName, projectNameFromHeader } from "../src/sp404/remote/projects.js";
 import { DeviceLink } from "../src/sp404/remote/session.js";
 import { Cmd } from "../src/sp404/remote/protocol.js";
 import { loadProject } from "../src/sp404/project.js";
@@ -303,6 +303,18 @@ test("DeviceLink: lists, copies with progress, then closes the port when idle", 
   await link.projects();
   assert.equal(fakes.length, 2, "reopened after idling");
   await link.close();
+});
+
+test("DeviceLink: lists a project's pads and fetches one", async () => {
+  const link = new DeviceLink(async () => connect(makeUnit()).dev, 20);
+  assert.deepEqual((await link.pads(1))!.map((p) => p.label), ["A1", "B2"]);
+  const dest = tempDir();
+  assert.equal(await link.pad(1, 0, dest), true);
+  assert.ok(fs.existsSync(path.join(dest, "SMPL/BANK1-01.SMP")));
+  await link.close();
+  const none = new DeviceLink(async () => undefined);
+  assert.equal(await none.pads(1), undefined);
+  assert.equal(await none.pad(1, 0, tempDir()), false);
 });
 
 test("DeviceLink: cancelling a copy", async () => {

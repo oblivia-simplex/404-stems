@@ -87,7 +87,7 @@ async function openProject(dir) {
   let continuation = "mk2";
   try { continuation = localStorage.getItem(`sp404-stems:continuation:${dir}`) || "mk2"; } catch {}
   $("continuation").value = continuation;
-  $("hint").textContent = "Click or drag across pads to put them in the selected stem. Right-click a pad to hear it.";
+  $("hint").textContent = "Click or drag across pads to put them in the selected stem. Right-click a pad to hear it; ↓ saves its sample as a WAV.";
   renderSequences();
   renderWall();
   renderGroups();
@@ -169,6 +169,7 @@ function padEl(index, used) {
   node.setAttribute("role", "button");
   node.setAttribute("aria-label", `Pad ${pad.label}, ${pad.name}${g ? `, in ${g.name}` : ""}`);
   node.append(el("button", { className: "listen", textContent: "▶", ariaLabel: `Play pad ${pad.label}`, onmousedown: (e) => e.stopPropagation(), onclick: (e) => { e.stopPropagation(); playPad(index); } }));
+  node.append(el("button", { className: "save", textContent: "↓", title: "Save this sample as a WAV", ariaLabel: `Save pad ${pad.label} as a WAV`, onmousedown: (e) => e.stopPropagation(), onclick: (e) => { e.stopPropagation(); savePad(pad); } }));
   node.addEventListener("mousedown", (e) => {
     if (e.button !== 0) return;
     const active = state.groups.find((x) => x.id === state.active);
@@ -401,6 +402,46 @@ $("export").onclick = async () => {
   }
 };
 
+// ---- saving one sample as a WAV ----
+let sampleSave = null; // (options) => Promise<{file}>, set by whoever opened the dialog
+
+function openSampleDialog(what, save) {
+  sampleSave = save;
+  $("sample-what").textContent = what;
+  $("sample-status").textContent = "";
+  $("sample").showModal();
+}
+
+function savePad(pad) {
+  const dir = state.project.dir;
+  openSampleDialog(`Pad ${pad.label}, ${pad.name}`, (opts) => api("/api/sample/export", { dir, pad: pad.index, ...opts }));
+}
+
+$("sample-save").onclick = async () => {
+  const btn = $("sample-save");
+  const status = $("sample-status");
+  btn.disabled = true;
+  status.className = "status";
+  status.textContent = "Saving…";
+  try {
+    const outDir = $("sample-dir").value;
+    try {
+      localStorage.setItem("sp404-stems:sample-dir", outDir);
+      localStorage.setItem("sp404-stems:sample-depth", $("sample-depth").value);
+      localStorage.setItem("sp404-stems:sample-settings", $("sample-settings").checked ? "1" : "");
+    } catch {}
+    const data = await sampleSave({ settings: $("sample-settings").checked, bitDepth: Number($("sample-depth").value), outDir });
+    status.replaceChildren(`Saved ${data.file} `, el("button", { className: "quiet", textContent: "Show in Finder", onclick: () => api(`/api/reveal?path=${encodeURIComponent(data.file)}`) }));
+  } catch (err) {
+    status.className = "status error";
+    status.textContent = `Couldn't save the sample: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+};
+$("sample-close").onclick = () => $("sample").close();
+$("choose-sample-dir").onclick = () => chooseFolder($("sample-dir"));
+
 // ---- copying projects from the unit over USB ----
 let deviceJob = null;
 const mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
@@ -414,6 +455,7 @@ function deviceStatus(text, error = false, ...extra) {
 async function loadDeviceProjects() {
   const list = $("device-projects");
   list.replaceChildren();
+  $("device-pads-head").hidden = true;
   deviceStatus("Looking for the SP-404…");
   try {
     const data = await api("/api/device");
@@ -426,6 +468,7 @@ async function loadDeviceProjects() {
     list.replaceChildren(...data.projects.map((p) => el("li", {},
       el("span", { className: "slot", textContent: `P${p.slot}` }),
       el("span", p.name ? { textContent: p.name } : { className: "unnamed", textContent: "Unnamed project" }),
+      el("button", { className: "quiet", textContent: "Samples", onclick: () => loadDevicePads(p) }),
       el("button", { textContent: "Copy", onclick: () => copyFromDevice(p) }),
     )));
   } catch (err) {
@@ -433,6 +476,31 @@ async function loadDeviceProjects() {
       el("button", { className: "quiet", textContent: "Try again", onclick: loadDeviceProjects }));
   }
 }
+
+// The pads of one project on the unit, each of which can be saved as a WAV without copying the project.
+async function loadDevicePads(p) {
+  const list = $("device-projects");
+  const title = `P${p.slot} ${p.name || "Unnamed project"}`;
+  list.replaceChildren();
+  $("device-pads-head").hidden = false;
+  $("device-pads-title").textContent = title;
+  deviceStatus("Reading the project's pads…");
+  try {
+    const data = await api(`/api/device/pads?slot=${p.slot}`);
+    if (!data.connected) throw new Error("the unit isn't connected any more.");
+    deviceStatus(data.pads.length ? `${data.pads.length} samples in this project.` : "This project has no samples.");
+    list.replaceChildren(...data.pads.map((pad) => el("li", {},
+      el("span", { className: "slot", textContent: pad.label }),
+      el("span", { textContent: pad.name }),
+      el("span"),
+      el("button", { textContent: "Save as WAV…", onclick: () => openSampleDialog(`${title}, pad ${pad.label}, ${pad.name}, straight from the unit`, (opts) => api("/api/device/sample", { slot: p.slot, pad: pad.index, ...opts })) }),
+    )));
+  } catch (err) {
+    deviceStatus(`Couldn't read the SP-404: ${err.message} `, true,
+      el("button", { className: "quiet", textContent: "Try again", onclick: () => loadDevicePads(p) }));
+  }
+}
+$("device-pads-back").onclick = loadDeviceProjects;
 
 async function copyFromDevice(p) {
   const dest = $("device-dir").value;
@@ -633,7 +701,7 @@ $("choose-out").onclick = async () => {
 
 (async () => {
   const cfg = await api("/api/config");
-  $("choose-root").hidden = $("choose-out").hidden = $("choose-device-dir").hidden = !cfg.canChooseFolder;
+  $("choose-root").hidden = $("choose-out").hidden = $("choose-device-dir").hidden = $("choose-sample-dir").hidden = !cfg.canChooseFolder;
   let deviceDir = cfg.deviceDir;
   try { deviceDir = localStorage.getItem("sp404-stems:device-dir") || deviceDir; } catch {}
   $("device-dir").value = deviceDir;
@@ -644,6 +712,13 @@ $("choose-out").onclick = async () => {
     if (cfg.canChooseFolder) root = localStorage.getItem("sp404-stems:root") || root;
   } catch {}
   $("out-dir").value = out;
+  $("sample-dir").value = out;
+  try {
+    $("sample-dir").value = localStorage.getItem("sp404-stems:sample-dir") || out;
+    const depth = localStorage.getItem("sp404-stems:sample-depth");
+    if (depth && [...$("sample-depth").options].some((o) => o.value === depth)) $("sample-depth").value = depth;
+    $("sample-settings").checked = !!localStorage.getItem("sp404-stems:sample-settings");
+  } catch {}
   try {
     const bits = localStorage.getItem("sp404-stems:bit-depth");
     if (bits && [...$("bit-depth").options].some((o) => o.value === bits)) $("bit-depth").value = bits;

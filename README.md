@@ -21,6 +21,7 @@ Requires Node.js 18+. Developed and tested on macOS.
 - **Preview.** Pick a pattern or chain to hear the full mix or any single stem. A transport bar shows the beat, bar and position in the pattern or chain, and pads light up as they play.
 - **Export stems.** Writes one WAV per stem (plus the full mix if ticked) to `~/Music/SP404 Stems/<project>/<pattern>/`, at 48 kHz. Bit depth is 16-bit by default, as on the SP-404MKII (anything past full scale clips, as on the unit); 24-bit and 32-bit float are options, and with float the stems sum exactly to the mix.
 - **Copy from SP-404…** copies a project straight out of the unit's internal storage over USB, so you don't need to export it to an SD card first. Copies go to `~/Music/SP-404MKII Projects/P<slot>_<NAME>/`, laid out exactly like an SD-card export. A copy is the project as it is on the unit right now, so it can differ from an older SD export of the same project. Nothing on the unit is changed. Close Roland's SP-404MKII app first: only one program can use the connection at a time.
+- **Save a sample as a WAV.** The ↓ on a pad saves that pad's sample; in "Copy from SP-404…", a project's **Samples** button lists its pads so you can save one straight from the unit without copying the project. Either the audio exactly as stored (same sample values, mono stays mono), or with **Apply the pad's settings** ticked, the sample as the pad plays it once: start and end points, pitch, speed, reverse, envelope, volume and pan. Files go to `~/Music/SP404 Stems/<project>/Samples/`.
 - **Make a new project from this chain** (or pattern) copies only the pads it plays into a new project folder next to the original, one bank per stem, and rewrites the patterns to match. The original project isn't touched. A stem with more than 16 pads spills into the next bank, with a warning suggesting you split it.
 
 From the command line:
@@ -28,11 +29,15 @@ From the command line:
 ```bash
 npm run device -- list                       # projects on a connected SP-404MKII
 npm run device -- pull <slot|all> [folder]   # copy them to your computer
+npm run sample -- <file.SMP> [out.wav]       # convert a sample file to WAV
+npm run sample -- pull <slot> <pad> [out.wav]  # save one pad's sample from a connected unit, e.g. pull 8 E4
 ```
+
+Both `sample` forms take `--settings` (play the sample with its pad's settings; a file on disk must then be in its project folder, as `SMPL/BANKb-pp.SMP` next to `PADCONF.BIN`) and `--bits 16|24|32`.
 
 ## How faithful the rendering is
 
-Playback follows the pad settings: start/end, volume, velocity, pan, gate, loop (toggling when gate is off), reverse, pitch and speed (VINYL or independent), the envelope, mute groups (with release), same-pitch retriggers, time signatures, the project/bank tempo, and MK2 or SX pattern continuation.
+Playback follows the pad settings: start/end, volume, velocity, pan, gate, loop (toggling when gate is off), reverse, pitch and speed (VINYL or independent), the pitch stored with each pattern note (chromatic or not; it replaces the pad's pitch), the envelope, mute groups (with release), same-pitch retriggers, time signatures, the project/bank tempo, and MK2 or SX pattern continuation.
 
 Not reproduced exactly:
 - BPM-synced and non-VINYL pads are time-stretched with a WSOLA stretcher, not the unit's own algorithms, which run on a DSP whose code isn't readable.
@@ -43,7 +48,7 @@ The file formats and the USB protocol are documented in [docs/sp404mk2-project-f
 ## Development
 
 ```bash
-npm test          # unit tests: file formats, renderer, time-stretch, refactor tool, USB protocol, server
+npm test          # unit tests: file formats, renderer, time-stretch, sample export, refactor tool, USB protocol, server
 npm run typecheck
 ```
 

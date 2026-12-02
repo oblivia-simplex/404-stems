@@ -29,7 +29,8 @@
       <h2 id="device-title">Copy a project from the SP-404</h2>
       <button type="button" id="device-close" class="quiet" aria-label="Close">Close</button>
     </div>
-    <p class="hint">Connect the SP-404MKII with a USB cable. A copy has the project as it is on the unit right now, including changes you haven't exported to an SD card. Nothing on the unit is changed.</p>
+    <p class="hint">Connect the SP-404MKII with a USB cable. Copy a whole project, or open its samples to save one as a WAV. A copy has the project as it is on the unit right now, including changes you haven't exported to an SD card. Nothing on the unit is changed.</p>
+    <div id="device-pads-head" class="row between" hidden><strong id="device-pads-title"></strong><button type="button" id="device-pads-back" class="quiet">Back to projects</button></div>
     <ul id="device-projects" class="device-list"></ul>
     <div id="device-progress" class="device-progress" hidden>
       <progress id="device-bar" max="1" value="0"></progress>
@@ -38,6 +39,27 @@
     <p id="device-status" class="status" role="status"></p>
     <div class="out device-dest"><label for="device-dir">Save copies to</label> <input id="device-dir" spellcheck="false"> <button type="button" id="choose-device-dir" class="quiet" hidden>Choose…</button></div>
     <p class="hint">Copying a project again replaces the earlier copy in this folder.</p>
+  </dialog>
+
+  <dialog id="sample" class="device" aria-labelledby="sample-title">
+    <div class="row between">
+      <h2 id="sample-title">Save a sample as a WAV</h2>
+      <button type="button" id="sample-close" class="quiet" aria-label="Close">Close</button>
+    </div>
+    <p id="sample-what" class="hint"></p>
+    <label class="check"><input id="sample-settings" type="checkbox"> Apply the pad's settings</label>
+    <p class="hint">Off: the audio exactly as it's stored. On: the sample as the pad plays it once, with its start and end points, pitch, speed, reverse, envelope, volume and pan.</p>
+    <label class="depth">Bit depth
+      <select id="sample-depth">
+        <option value="16">16-bit (as on the SP-404MKII)</option>
+        <option value="24">24-bit</option>
+        <option value="32">32-bit float</option>
+      </select>
+    </label>
+    <div class="out device-dest"><label for="sample-dir">Save to</label> <input id="sample-dir" spellcheck="false"> <button type="button" id="choose-sample-dir" class="quiet" hidden>Choose…</button></div>
+    <p class="hint">The WAV goes in a Samples folder under the project's name.</p>
+    <button type="button" id="sample-save" class="primary">Save WAV</button>
+    <p id="sample-status" class="status" role="status"></p>
   </dialog>
 
   <main class="layout">
@@ -59,7 +81,7 @@
           <div id="playhead" class="playhead"></div>
         </div>
       </div>
-      <p id="hint" class="hint">Click or drag across pads to put them in the selected stem. Right-click a pad to hear it.</p>
+      <p id="hint" class="hint">Click or drag across pads to put them in the selected stem. Right-click a pad to hear it; ↓ saves its sample as a WAV.</p>
       <div id="wall" class="wall"></div>
     </section>
 

@@ -140,12 +140,13 @@ input, select {
 .pad .num { font-size: 0.75rem; font-weight: 700; color: var(--readout); line-height: 1; }
 .pad .name { font-size: 0.68rem; line-height: 1.1; color: var(--label); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .pad.grouped .name { color: var(--readout); }
-.pad .listen {
+.pad .listen, .pad .save {
   position: absolute; top: 2px; right: 2px; width: 1.25rem; height: 1.25rem; padding: 0;
   border: 0; border-radius: 4px; background: transparent; color: var(--label); font-size: 0.65rem; line-height: 1;
   opacity: 0;
 }
-.pad:hover .listen, .pad .listen:focus-visible, .pad.playing .listen { opacity: 1; }
+.pad .save { top: auto; bottom: 2px; font-size: 0.8rem; }
+.pad:hover .listen, .pad .listen:focus-visible, .pad.playing .listen, .pad:hover .save, .pad .save:focus-visible { opacity: 1; }
 .pad.playing { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 0 0 2px var(--readout); }
 
 /* When a pattern is selected, pads it doesn't use step back. */
@@ -215,9 +216,12 @@ input, select {
 .device::backdrop { background: rgb(0 0 0 / 0.55); }
 .device .hint { margin: 0.25rem 0 0.75rem; }
 .device-list { list-style: none; margin: 0 0 0.75rem; padding: 0; max-height: 50vh; overflow-y: auto; border-top: 1px solid var(--rubber); }
-.device-list li { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: center; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rubber); }
+.device-list li { display: grid; grid-template-columns: 2.5rem 1fr auto auto; align-items: center; gap: 0.5rem; padding: 0.35rem 0; border-bottom: 1px solid var(--rubber); }
 .device-list .slot { color: var(--label); font-variant-numeric: tabular-nums; }
 .device-list .unnamed { color: var(--dim); }
 .device-progress { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
 .device-progress progress { width: 100%; accent-color: var(--readout); }
 .device-dest { margin-top: 0.5rem; }
+#device-pads-head { margin-bottom: 0.35rem; }
+#sample .check { margin-bottom: 0.25rem; }
+#sample .depth { margin-bottom: 0.5rem; }
